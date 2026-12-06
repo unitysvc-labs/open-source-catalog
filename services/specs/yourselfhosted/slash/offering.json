@@ -70,6 +70,44 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Slash's database in the slash folder of your home, so your shortcuts, collections and users are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=slash/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same slash/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 5231,
+          "service": "slash"
+        }
+      ],
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/slash",
+          "type": "persist"
+        }
+      }
     }
   }
 }

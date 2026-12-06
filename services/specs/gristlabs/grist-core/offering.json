@@ -105,6 +105,86 @@
           "uid": 1001
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keep the application data across instance stops and re-enrollment.",
+          "object": "service:home",
+          "options": "path=grist/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small-2x size instead of small, for long-term use by several people or larger volumes; it reads and writes the same grist/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8484,
+          "service": "grist"
+        }
+      ],
+      "environment": {
+        "grist": {
+          "GRIST_BOOT_KEY": "{{ params.GRIST_BOOT_KEY }}",
+          "GRIST_SESSION_SECRET": "{{ params.GRIST_SESSION_SECRET }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "GRIST_BOOT_KEY": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Use this key at /boot to sign in as the installation administrator. It controls the whole instance, including its API. Changing it changes the boot credential. Save it now: the platform stores it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator boot key",
+              "type": "string",
+              "writeOnly": true
+            },
+            "GRIST_SESSION_SECRET": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Keep this value across restarts and re-enrollments to preserve session signing. Changing it signs browsers out without deleting documents. Save it now: the platform stores it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Session signing secret",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "GRIST_BOOT_KEY",
+            "GRIST_SESSION_SECRET"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "GRIST_BOOT_KEY": "catalog-local-boot-key-only",
+          "GRIST_SESSION_SECRET": "catalog-local-session-secret-only"
+        }
+      },
+      "resources": "small-2x",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm",
+            "*-journal"
+          ],
+          "gid": 1001,
+          "mode": "rw",
+          "source": "{{ home.path }}/grist",
+          "type": "persist",
+          "uid": 1001
+        }
+      }
     }
   }
 }

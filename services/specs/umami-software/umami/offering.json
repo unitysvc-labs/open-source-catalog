@@ -126,6 +126,98 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps a backup of Umami's PostgreSQL database in the storage of this enrollment, so your websites, users and collected statistics are still there when the instance is stopped or restarted.",
+          "object": "service:storage",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the app container on the small-2x size instead of small, for long-term use by several people or larger volumes; its data stays with the enrollment's own storage, so a pro enrollment starts empty: copy out what you want to keep before you switch from base.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 3000,
+          "service": "app"
+        }
+      ],
+      "environment": {
+        "app": {
+          "APP_SECRET": "{{ params.APP_SECRET }}",
+          "DATABASE_URL": "postgresql://umami:{{ params.DB_PASSWORD }}@db:5432/umami",
+          "UMAMI_ADMIN_PASSWORD": "{{ params.UMAMI_ADMIN_PASSWORD }}"
+        },
+        "db": {
+          "POSTGRES_PASSWORD": "{{ params.DB_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "APP_SECRET": {
+              "default": "{{ token_urlsafe(32) }}",
+              "description": "The secret Umami derives its sign-in tokens from. Keep the generated value. Umami reads it at every start, so if you change it every signed-in session stops working.",
+              "format": "password",
+              "minLength": 16,
+              "title": "Application secret",
+              "type": "string"
+            },
+            "DB_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Password of the stack's PostgreSQL database, used by Umami to connect to it. Keep the generated value. The database is reachable only from inside the instance.",
+              "format": "password",
+              "minLength": 12,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "title": "Database password",
+              "type": "string"
+            },
+            "UMAMI_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own (12 to 64 characters). It becomes the password of the `admin` account only when Umami first creates its database; after that the stored password applies and a change here is ignored. Change the password in Umami's own settings. Save it; it is also shown in the enrollment's instance details.",
+              "format": "password",
+              "maxLength": 64,
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string"
+            }
+          },
+          "required": [
+            "UMAMI_ADMIN_PASSWORD",
+            "APP_SECRET",
+            "DB_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "APP_SECRET": "local-test-secret-only-0123456789",
+          "DB_PASSWORD": "local-test-db-password",
+          "UMAMI_ADMIN_PASSWORD": "local-test-password-only"
+        }
+      },
+      "resources": {
+        "app": "small-2x",
+        "db": "nano"
+      },
+      "type": "enrollable",
+      "volumes": {
+        "dbbackup": {
+          "exclude": [
+            "*.tmp"
+          ],
+          "mode": "rw",
+          "source": "{{ storage.path }}/db-backup",
+          "type": "persist"
+        }
+      }
     }
   }
 }

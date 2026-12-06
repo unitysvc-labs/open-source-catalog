@@ -114,6 +114,87 @@
           "uid": 65532
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Homebox's database and attachments in the homebox folder of your home, so your inventory is still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=homebox/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same homebox/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 7745,
+          "service": "homebox"
+        }
+      ],
+      "environment": {
+        "homebox": {
+          "HBOX_AUTH_API_KEY_PEPPER": "{{ params.HBOX_AUTH_API_KEY_PEPPER }}",
+          "HBOX_OPTIONS_ALLOW_REGISTRATION": "{{ params.HBOX_OPTIONS_ALLOW_REGISTRATION }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "HBOX_AUTH_API_KEY_PEPPER": {
+              "default": "{{ token_urlsafe(36) }}",
+              "description": "A server-side secret that Homebox mixes into the stored hashes of the API keys you create; Homebox refuses to start without one of at least 32 characters. Generated for this enrollment; keep it or enter your own. It is not a sign-in password: you sign in with the account you register. It must stay the same for as long as you use the data: if it changes, every API key created before stops working (passwords and the inventory are not affected). Because your data lives in your home and outlasts the enrollment, enter the same value when you enroll again; a new enrollment otherwise generates a different one. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 32,
+              "title": "API key pepper",
+              "type": "string",
+              "writeOnly": true
+            },
+            "HBOX_OPTIONS_ALLOW_REGISTRATION": {
+              "default": "true",
+              "description": "Whether anyone who can reach the address may register an account. Homebox has no administrator account set from the enrollment, so this starts as true: open the instance and register your own account first. While it is true, anyone who finds the address can also register; each registration gets its own separate collection and cannot see yours, but it uses your instance and storage. After you have registered, set this to false and save; changing it restarts the instance and keeps your data. With false, existing accounts still sign in, and a collection owner can still invite people with an invitation link.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "Allow registration",
+              "type": "string"
+            }
+          },
+          "required": [
+            "HBOX_AUTH_API_KEY_PEPPER",
+            "HBOX_OPTIONS_ALLOW_REGISTRATION"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "HBOX_AUTH_API_KEY_PEPPER": "local-test-pepper-only-0123456789abcdef-0123456789",
+          "HBOX_OPTIONS_ALLOW_REGISTRATION": "true"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm",
+            "*-journal"
+          ],
+          "gid": 65532,
+          "mode": "rw",
+          "source": "{{ home.path }}/homebox",
+          "type": "persist",
+          "uid": 65532
+        }
+      }
     }
   }
 }

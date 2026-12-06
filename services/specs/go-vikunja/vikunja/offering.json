@@ -119,6 +119,93 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Vikunja's database and task attachments in the vikunja folder of your home, so your accounts, projects and tasks are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=vikunja/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same vikunja/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 3456,
+          "service": "vikunja"
+        }
+      ],
+      "environment": {
+        "vikunja": {
+          "VIKUNJA_SERVICE_ENABLEREGISTRATION": "{{ params.VIKUNJA_SERVICE_ENABLEREGISTRATION }}",
+          "VIKUNJA_SERVICE_SECRET": "{{ params.VIKUNJA_SERVICE_SECRET }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "VIKUNJA_SERVICE_ENABLEREGISTRATION": {
+              "default": "true",
+              "description": "Whether anyone who can reach the instance address may create an account. Keep it true until you have registered your own account: with registration closed, Vikunja has no way to create the first user from the web interface. Then set it to false so nobody else can register. It is read at every start of the instance.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "Allow registration",
+              "type": "string"
+            },
+            "VIKUNJA_SERVICE_SECRET": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. Vikunja signs sign-in tokens with it, so changing it signs everyone out. Anyone who knows it could forge a sign-in, so keep it private. The platform keeps it as a secret: it is not shown again, and it is not part of the enrollment's instance details.",
+              "format": "password",
+              "minLength": 16,
+              "title": "Signing secret",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "VIKUNJA_SERVICE_ENABLEREGISTRATION",
+            "VIKUNJA_SERVICE_SECRET"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "VIKUNJA_SERVICE_ENABLEREGISTRATION": "true",
+          "VIKUNJA_SERVICE_SECRET": "local-test-secret-only-0123456789"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "db": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/vikunja/db",
+          "type": "persist",
+          "uid": 1000
+        },
+        "files": {
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/vikunja/files",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

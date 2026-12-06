@@ -101,6 +101,74 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps the SiYuan workspace (settings, notebooks, assets and history) in the siyuan folder of your home, so your notes are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=siyuan/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same siyuan/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 6806,
+          "service": "siyuan"
+        }
+      ],
+      "environment": {
+        "siyuan": {
+          "SIYUAN_ACCESS_AUTH_CODE": "{{ params.SIYUAN_ACCESS_AUTH_CODE }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "SIYUAN_ACCESS_AUTH_CODE": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is SiYuan's access authorization code (lock screen password), the only credential of the instance: anyone who has it can read and change the whole workspace. SiYuan applies this value at every start, so changing it here restarts the instance with the new code and signs out existing browser sessions; a code changed in SiYuan's own settings is replaced by this one at the next start. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Access authorization code",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "SIYUAN_ACCESS_AUTH_CODE"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "SIYUAN_ACCESS_AUTH_CODE": "local-test-code-only"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "temp/**",
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/siyuan",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

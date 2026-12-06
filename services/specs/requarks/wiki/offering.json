@@ -113,6 +113,86 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps the Wiki.js database in the wikijs folder of your home, so your pages, uploads and accounts are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=wikijs/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same wikijs/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 3000,
+          "service": "wiki"
+        }
+      ],
+      "environment": {
+        "wiki": {
+          "WIKI_ADMIN_EMAIL": "{{ params.WIKI_ADMIN_EMAIL }}",
+          "WIKI_ADMIN_PASSWORD": "{{ params.WIKI_ADMIN_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "WIKI_ADMIN_EMAIL": {
+              "default": "admin@example.com",
+              "description": "The email address of the administrator account, used as its sign-in name. Wiki.js sends no mail to it here. The account is created only when Wiki.js first runs on an empty data folder: if your home already holds a Wiki.js database (an earlier enrollment, or a later restart) this value is ignored and the existing accounts still apply.",
+              "format": "email",
+              "maxLength": 255,
+              "minLength": 3,
+              "title": "Administrator email",
+              "type": "string"
+            },
+            "WIKI_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the administrator's password only when Wiki.js first creates the account: your data lives in your home, so if the database already exists (an earlier enrollment, or a later restart) this value is ignored and the existing password still applies. Change the password in your Wiki.js profile. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "WIKI_ADMIN_EMAIL",
+            "WIKI_ADMIN_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "WIKI_ADMIN_EMAIL": "admin@example.com",
+          "WIKI_ADMIN_PASSWORD": "local-test-password-only"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm",
+            "*-journal"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/wikijs",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

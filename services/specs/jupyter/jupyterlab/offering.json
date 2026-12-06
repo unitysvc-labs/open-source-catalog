@@ -95,6 +95,69 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps the notebooks and files of your work folder in the jupyterlab folder of your home, so they are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=jupyterlab/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small-2x size instead of small, for long-term use by several people or larger volumes; it reads and writes the same jupyterlab/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8888,
+          "service": "jupyterlab"
+        }
+      ],
+      "environment": {
+        "jupyterlab": {
+          "JUPYTER_TOKEN": "{{ params.JUPYTER_TOKEN }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "JUPYTER_TOKEN": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. JupyterLab asks for it on its sign-in page and accepts it as an API token, and anyone who has it can run any code in the container, so keep it private. Changing it later restarts the instance with the new token. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 16,
+              "title": "Access token",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "JUPYTER_TOKEN"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "JUPYTER_TOKEN": "local-test-token-only-1234"
+        }
+      },
+      "resources": "small-2x",
+      "type": "enrollable",
+      "volumes": {
+        "work": {
+          "gid": 100,
+          "mode": "rw",
+          "source": "{{ home.path }}/jupyterlab",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

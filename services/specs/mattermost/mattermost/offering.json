@@ -152,6 +152,124 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Mattermost's PostgreSQL database, uploaded files and server configuration in the storage of this enrollment, so your teams, channels and messages are still there when the instance is stopped or restarted.",
+          "object": "service:storage",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the app container on the small-2x size instead of small, for long-term use by several people or larger volumes; its data stays with the enrollment's own storage, so a pro enrollment starts empty: copy out what you want to keep before you switch from base.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8065,
+          "service": "app"
+        }
+      ],
+      "environment": {
+        "app": {
+          "MM_SQLSETTINGS_DATASOURCE": "postgres://mattermost:{{ params.DB_PASSWORD }}@db:5432/mattermost?sslmode=disable&connect_timeout=10"
+        },
+        "db": {
+          "MM_ADMIN_EMAIL": "{{ params.MM_ADMIN_EMAIL }}",
+          "MM_ADMIN_PASSWORD": "{{ params.MM_ADMIN_PASSWORD }}",
+          "MM_ADMIN_USERNAME": "{{ params.MM_ADMIN_USERNAME }}",
+          "POSTGRES_PASSWORD": "{{ params.DB_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "DB_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Password of the stack's PostgreSQL database, used by Mattermost to connect to it. Keep the generated value; letters, digits, hyphen and underscore only. The database is reachable only from inside the instance.",
+              "format": "password",
+              "minLength": 12,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "title": "Database password",
+              "type": "string"
+            },
+            "MM_ADMIN_EMAIL": {
+              "default": "admin@example.com",
+              "description": "Email address of the system administrator account; you can sign in with it or with the user name. No mail is sent to it unless you configure an SMTP server in Mattermost. It is used only when the instance creates the first account; afterwards change it in Mattermost's own profile settings.",
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+$",
+              "title": "Administrator email",
+              "type": "string"
+            },
+            "MM_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own (letters, digits, hyphen and underscore only). It is the system administrator's password only when the instance creates the first account on an empty database; after that the stored password applies and a change here is ignored. Change the password in Mattermost's own profile settings. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "maxLength": 72,
+              "minLength": 12,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "MM_ADMIN_USERNAME": {
+              "default": "admin",
+              "description": "User name of the system administrator, created on the first start: 3 to 22 lowercase letters, digits, dots, hyphens or underscores, starting with a letter. It is used only when the instance creates the first account; on later starts the existing users still apply.",
+              "pattern": "^[a-z][a-z0-9._-]{2,21}$",
+              "title": "Administrator name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "MM_ADMIN_USERNAME",
+            "MM_ADMIN_EMAIL",
+            "MM_ADMIN_PASSWORD",
+            "DB_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "DB_PASSWORD": "local-test-db-password",
+          "MM_ADMIN_EMAIL": "admin@example.com",
+          "MM_ADMIN_PASSWORD": "local-test-password-only",
+          "MM_ADMIN_USERNAME": "admin"
+        }
+      },
+      "resources": {
+        "app": "small-2x",
+        "db": "nano"
+      },
+      "type": "enrollable",
+      "volumes": {
+        "config": {
+          "gid": 2000,
+          "mode": "rw",
+          "source": "{{ storage.path }}/config",
+          "type": "persist",
+          "uid": 2000
+        },
+        "data": {
+          "gid": 2000,
+          "mode": "rw",
+          "source": "{{ storage.path }}/data",
+          "type": "persist",
+          "uid": 2000
+        },
+        "dbbackup": {
+          "exclude": [
+            "*.tmp"
+          ],
+          "mode": "rw",
+          "source": "{{ storage.path }}/db-backup",
+          "type": "persist"
+        }
+      }
     }
   }
 }

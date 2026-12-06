@@ -131,6 +131,112 @@
           "uid": 0
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keep the application data across instance stops and re-enrollment.",
+          "object": "service:home",
+          "options": "path=docmost/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the app container on the small-2x size instead of small, for long-term use by several people or larger volumes; it reads and writes the same docmost/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 3000,
+          "service": "app"
+        }
+      ],
+      "environment": {
+        "app": {
+          "APP_SECRET": "{{ params.APP_SECRET }}",
+          "APP_URL": "{{ params.APP_URL }}",
+          "DATABASE_URL": "postgresql://docmost:{{ params.DB_PASSWORD }}@db:5432/docmost"
+        },
+        "db": {
+          "POSTGRES_PASSWORD": "{{ params.DB_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "APP_SECRET": {
+              "default": "{{ token_urlsafe(32) }}",
+              "description": "Use the same value with the same database; changing it invalidates signed/encrypted application state. Save this value securely. Treat enrollment settings as sensitive; a password field does not make them a secret vault.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Application secret",
+              "type": "string",
+              "writeOnly": true
+            },
+            "APP_URL": {
+              "default": "https://instance.invalid",
+              "description": "After enrollment, replace the placeholder with the assigned HTTPS instance address before creating the workspace.",
+              "pattern": "^https://[^/]+$",
+              "title": "Public address",
+              "type": "string"
+            },
+            "DB_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Keep this value whenever using the stored database backup. Save this value securely. Treat enrollment settings as sensitive; a password field does not make them a secret vault.",
+              "format": "password",
+              "minLength": 12,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "title": "Database password",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "DB_PASSWORD",
+            "APP_SECRET",
+            "APP_URL"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "APP_SECRET": "catalog-local-app-secret-0123456789abcdef",
+          "APP_URL": "https://instance.invalid",
+          "DB_PASSWORD": "catalog-local-db-password"
+        }
+      },
+      "resources": {
+        "app": "small-2x",
+        "db": "nano",
+        "redis": "nano"
+      },
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*.tmp"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/docmost/uploads",
+          "type": "persist",
+          "uid": 1000
+        },
+        "dbbackup": {
+          "exclude": [
+            "*.tmp"
+          ],
+          "gid": 0,
+          "mode": "rw",
+          "source": "{{ home.path }}/docmost/db-backup",
+          "type": "persist",
+          "uid": 0
+        }
+      }
     }
   }
 }

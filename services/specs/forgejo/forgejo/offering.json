@@ -160,6 +160,133 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Forgejo's database, repositories and configuration in the forgejo folder of your home, so your users, repositories and issues are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=forgejo/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same forgejo/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 3000,
+          "service": "forgejo"
+        }
+      ],
+      "environment": {
+        "forgejo": {
+          "ADMIN_EMAIL": "{{ params.ADMIN_EMAIL }}",
+          "ADMIN_PASSWORD": "{{ params.ADMIN_PASSWORD }}",
+          "ADMIN_USERNAME": "{{ params.ADMIN_USERNAME }}",
+          "FORGEJO__security__INTERNAL_TOKEN": "{{ params.INTERNAL_TOKEN }}",
+          "FORGEJO__security__SECRET_KEY": "{{ params.SECRET_KEY }}",
+          "FORGEJO__server__ROOT_URL": "{{ params.ROOT_URL }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "ADMIN_EMAIL": {
+              "default": "admin@example.com",
+              "description": "The administrator's email address, used for the account and for avatars. Forgejo sends no mail from this instance. Used only when the administrator is first created.",
+              "maxLength": 254,
+              "minLength": 5,
+              "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+              "title": "Administrator email",
+              "type": "string"
+            },
+            "ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the administrator's password only when Forgejo first creates its database: your data lives in your home, so if a database is already there (an earlier enrollment, or a later restart) this value is ignored and the existing password still applies. Change the password in Forgejo's own settings. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "ADMIN_USERNAME": {
+              "default": "owner",
+              "description": "The administrator's user name, created on the first start: lower-case letters, digits, hyphens and underscores. Forgejo reserves some names, including admin, user, org and repo, so those are refused here. It is used only when Forgejo first creates its database: your data lives in your home, so if a database is already there (an earlier enrollment, or a later restart) this value is ignored and the existing users still apply.",
+              "maxLength": 40,
+              "minLength": 2,
+              "pattern": "^(?!(?:admin|api|metrics|v2|assets|attachments|avatar|avatars|repo-avatars|captcha|login|org|repo|user|explore|issues|pulls|milestones|notifications|report_abuse|ssh_info|ghost|gitea-actions|forgejo-actions|actor)$)(?!.*[-_]{2})[a-z0-9][a-z0-9_-]*[a-z0-9]$",
+              "title": "Administrator name",
+              "type": "string"
+            },
+            "INTERNAL_TOKEN": {
+              "default": "{{ token_urlsafe(48) }}",
+              "description": "Generated for this enrollment. Forgejo's own components use it to talk to each other. Keep it; there is no need to enter your own. The platform keeps it as a secret: it is not shown again, and it is not part of the enrollment's instance details.",
+              "format": "password",
+              "minLength": 24,
+              "title": "Internal token",
+              "type": "string",
+              "writeOnly": true
+            },
+            "ROOT_URL": {
+              "default": "https://instance.invalid/",
+              "description": "The address of this instance, for example https://abc123.example.app/ (shown in the enrollment's instance details). Sign-in, the web interface, the API and Git over HTTPS work without it. Forgejo uses it for the clone addresses it shows, avatar and attachment links, links in API answers, Git LFS and web hooks, so replace the placeholder with your instance address after the instance is created, then save; changing it restarts the instance and keeps your data. The placeholder https://instance.invalid/ points nowhere, because the platform needs a value here.",
+              "maxLength": 255,
+              "pattern": "^https?://[^\\s/]+(/\\S*)?$",
+              "title": "Instance address (ROOT_URL)",
+              "type": "string"
+            },
+            "SECRET_KEY": {
+              "default": "{{ token_urlsafe(32) }}",
+              "description": "Generated for this enrollment. Forgejo encrypts two-factor secrets and similar values in its database with it. Keep it: if you replace it later, or enroll again with a newly generated one, values already encrypted with the old key can no longer be read. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 16,
+              "title": "Secret key",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "ADMIN_USERNAME",
+            "ADMIN_EMAIL",
+            "ADMIN_PASSWORD",
+            "SECRET_KEY",
+            "INTERNAL_TOKEN",
+            "ROOT_URL"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "ADMIN_EMAIL": "admin@example.com",
+          "ADMIN_PASSWORD": "local-test-password-only",
+          "ADMIN_USERNAME": "owner",
+          "INTERNAL_TOKEN": "local-test-internal-token-only-0123456789abcdef",
+          "ROOT_URL": "https://instance.invalid/",
+          "SECRET_KEY": "local-test-secret-key-only-0123456789"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm",
+            "*-journal"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/forgejo",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

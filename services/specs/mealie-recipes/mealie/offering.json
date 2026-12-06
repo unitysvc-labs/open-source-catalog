@@ -100,6 +100,72 @@
           "uid": 911
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Mealie's database, recipe pictures and backups in the mealie folder of your home, so your recipes are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=mealie/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small-2x size instead of small, for long-term use by several people or larger volumes; it reads and writes the same mealie/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 9000,
+          "service": "mealie"
+        }
+      ],
+      "environment": {
+        "mealie": {
+          "TZ": "{{ params.TZ }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "TZ": {
+              "default": "UTC",
+              "description": "The server's time zone, as an IANA name such as Europe/Lisbon or America/Toronto. Mealie uses it for dates and for its daily tasks, which run at 23:45 in this zone. Changing it restarts the instance.",
+              "minLength": 1,
+              "title": "Time zone",
+              "type": "string"
+            }
+          },
+          "required": [
+            "TZ"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "TZ": "UTC"
+        }
+      },
+      "resources": "small-2x",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm",
+            "*-journal"
+          ],
+          "gid": 911,
+          "mode": "rw",
+          "source": "{{ home.path }}/mealie",
+          "type": "persist",
+          "uid": 911
+        }
+      }
     }
   }
 }

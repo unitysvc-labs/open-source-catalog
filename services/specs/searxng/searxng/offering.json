@@ -85,6 +85,59 @@
       },
       "resources": "nano",
       "type": "enrollable"
+    },
+    "pro": {
+      "access_method": "container",
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it keeps no data between runs, so switching from base loses nothing.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "searxng"
+        }
+      ],
+      "environment": {
+        "searxng": {
+          "SEARXNG_CONTACT_URL": "{{ params.SEARXNG_CONTACT_URL }}",
+          "SEARXNG_SECRET": "{{ params.SEARXNG_SECRET }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "SEARXNG_CONTACT_URL": {
+              "default": "https://github.com/unitysvc-labs/open-source-catalog",
+              "description": "A web page or a mailto: address where the operator of this instance can be reached. Engines such as Wikipedia, Wikidata and OpenStreetMap require one and send it in the request header, so they answer only when it is set. The default points at the catalog this recipe comes from; replace it with your own address if you want those engines to be able to contact you.",
+              "maxLength": 300,
+              "minLength": 1,
+              "title": "Contact URL",
+              "type": "string"
+            },
+            "SEARXNG_SECRET": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. SearXNG uses it to sign internal links (for example the image proxy). It is not a sign-in password and gives no access control. Links signed with an earlier secret stop working if you change it. The platform keeps it as a secret: it is not shown again, and it is not part of the enrollment's instance details.",
+              "format": "password",
+              "minLength": 16,
+              "title": "Secret key",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "SEARXNG_SECRET",
+            "SEARXNG_CONTACT_URL"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "SEARXNG_CONTACT_URL": "https://github.com/unitysvc-labs/open-source-catalog",
+          "SEARXNG_SECRET": "local-test-secret-only-0123456789"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable"
     }
   }
 }

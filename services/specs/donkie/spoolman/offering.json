@@ -117,6 +117,90 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Spoolman's database, nightly backups and cache in the spoolman folder of your home, so your spools, filaments and vendors are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=spoolman/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same spoolman/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8000,
+          "service": "spoolman"
+        }
+      ],
+      "environment": {
+        "spoolman": {
+          "SPOOLMAN_AUTOMATIC_BACKUP": "{{ params.SPOOLMAN_AUTOMATIC_BACKUP }}",
+          "SPOOLMAN_LOGGING_LEVEL": "{{ params.SPOOLMAN_LOGGING_LEVEL }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "SPOOLMAN_AUTOMATIC_BACKUP": {
+              "default": "TRUE",
+              "description": "Whether Spoolman copies its SQLite database into a backups folder every night (it keeps the five newest). The backups are stored in your home with the rest of the data. Changing this restarts the instance.",
+              "enum": [
+                "TRUE",
+                "FALSE"
+              ],
+              "title": "Nightly database backup",
+              "type": "string"
+            },
+            "SPOOLMAN_LOGGING_LEVEL": {
+              "default": "INFO",
+              "description": "How much Spoolman writes to its log. Leave it at INFO unless you are looking for a problem.",
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARNING",
+                "ERROR",
+                "CRITICAL"
+              ],
+              "title": "Log level",
+              "type": "string"
+            }
+          },
+          "required": [
+            "SPOOLMAN_AUTOMATIC_BACKUP",
+            "SPOOLMAN_LOGGING_LEVEL"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "SPOOLMAN_AUTOMATIC_BACKUP": "TRUE",
+          "SPOOLMAN_LOGGING_LEVEL": "INFO"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/spoolman",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

@@ -157,6 +157,129 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Linkwarden's PostgreSQL database and the archived copies of your saved pages in the storage of this enrollment, so your links and archives are still there when the instance is stopped or restarted.",
+          "object": "service:storage",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the app container on the small-2x size instead of small, for long-term use by several people or larger volumes; its data stays with the enrollment's own storage, so a pro enrollment starts empty: copy out what you want to keep before you switch from base.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 3000,
+          "service": "app"
+        }
+      ],
+      "environment": {
+        "app": {
+          "DATABASE_URL": "postgresql://linkwarden:{{ params.DB_PASSWORD }}@db:5432/linkwarden",
+          "LINKWARDEN_ADMIN_PASSWORD": "{{ params.LINKWARDEN_ADMIN_PASSWORD }}",
+          "LINKWARDEN_ADMIN_USERNAME": "{{ params.LINKWARDEN_ADMIN_USERNAME }}",
+          "NEXTAUTH_SECRET": "{{ params.NEXTAUTH_SECRET }}",
+          "NEXTAUTH_URL": "{{ params.INSTANCE_URL }}/api/v1/auth"
+        },
+        "db": {
+          "POSTGRES_PASSWORD": "{{ params.DB_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "DB_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Password of the stack's PostgreSQL database, used only between Linkwarden and the database container of your instance. Keep the generated value: letters, digits, hyphens and underscores only. The database is reachable only from inside the instance. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "title": "Database password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "INSTANCE_URL": {
+              "default": "https://instance.invalid",
+              "description": "The address of this instance without a trailing slash, for example https://abc123.example.app (shown in the enrollment's instance details). Signing in, the web interface and the API work without it. Linkwarden uses it for the page it sends you to after signing out and for single sign-on callbacks, so replace the placeholder with your instance address after the instance is created, then save; changing it restarts the instance and keeps your data. The placeholder https://instance.invalid points nowhere, because the platform needs a value here.",
+              "maxLength": 255,
+              "pattern": "^https://[^\\s/]+$",
+              "title": "Instance address",
+              "type": "string"
+            },
+            "LINKWARDEN_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the first account's password only when Linkwarden first creates its database; after that the stored password applies and a change here is ignored. Change the password in Linkwarden's own settings. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "maxLength": 128,
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "LINKWARDEN_ADMIN_USERNAME": {
+              "default": "admin",
+              "description": "User name of the first account, which is the administrator: 3 to 50 lower-case letters, digits, hyphens and underscores. It is created on the first start, when the database has no users; after that the stored users apply and a change here is ignored.",
+              "maxLength": 50,
+              "minLength": 3,
+              "pattern": "^[a-z0-9_-]+$",
+              "title": "Administrator name",
+              "type": "string"
+            },
+            "NEXTAUTH_SECRET": {
+              "default": "{{ token_urlsafe(32) }}",
+              "description": "The key Linkwarden signs its sign-in sessions and access tokens with. Keep the generated value. Linkwarden reads it at every start, so if you change it every signed-in session and access token stops working. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 16,
+              "title": "Session signing secret",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "LINKWARDEN_ADMIN_USERNAME",
+            "LINKWARDEN_ADMIN_PASSWORD",
+            "NEXTAUTH_SECRET",
+            "DB_PASSWORD",
+            "INSTANCE_URL"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "DB_PASSWORD": "local-test-dbpass",
+          "INSTANCE_URL": "https://instance.invalid",
+          "LINKWARDEN_ADMIN_PASSWORD": "local-test-password-only",
+          "LINKWARDEN_ADMIN_USERNAME": "admin",
+          "NEXTAUTH_SECRET": "local-test-secret-only-0123456789"
+        }
+      },
+      "resources": {
+        "app": "small-2x",
+        "db": "nano"
+      },
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "mode": "rw",
+          "source": "{{ storage.path }}/data",
+          "type": "persist"
+        },
+        "dbbackup": {
+          "exclude": [
+            "*.tmp"
+          ],
+          "mode": "rw",
+          "source": "{{ storage.path }}/db-backup",
+          "type": "persist"
+        }
+      }
     }
   }
 }

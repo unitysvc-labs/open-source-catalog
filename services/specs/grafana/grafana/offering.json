@@ -123,6 +123,96 @@
           "uid": 472
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Grafana's database, plugins and settings in the grafana folder of your home, so your dashboards, data sources and users are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=grafana/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small-2x size instead of small, for long-term use by several people or larger volumes; it reads and writes the same grafana/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 3000,
+          "service": "grafana"
+        }
+      ],
+      "environment": {
+        "grafana": {
+          "GF_SECURITY_ADMIN_PASSWORD": "{{ params.GF_SECURITY_ADMIN_PASSWORD }}",
+          "GF_SECURITY_ADMIN_USER": "{{ params.GF_SECURITY_ADMIN_USER }}",
+          "GF_SERVER_ROOT_URL": "{{ params.GF_SERVER_ROOT_URL }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "GF_SECURITY_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the administrator's password only when Grafana first creates its database; if the database already exists (an earlier enrollment, or a later restart) this value is ignored and the existing password still applies. Change the password in Grafana's own profile settings. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "GF_SECURITY_ADMIN_USER": {
+              "default": "admin",
+              "description": "The administrator's user name, created on the first start. It is used only when Grafana first creates its database: your data lives in your home, so if the database already exists this value is ignored and the existing users still apply.",
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9@.+_-]+$",
+              "title": "Administrator name",
+              "type": "string"
+            },
+            "GF_SERVER_ROOT_URL": {
+              "default": "http://localhost:3000/",
+              "description": "The address people use to open this Grafana, for example https://<enrollment-code>.<apps-domain>/ (shown in the instance details once it exists, so leave the default at first and edit it afterwards). Grafana puts it into links in alert notifications, emails and sharing, and uses it for single sign-on callbacks. Signing in and the dashboards work with the default; those links and callbacks point at the wrong place until you set it. A change takes effect when the instance restarts.",
+              "format": "uri",
+              "minLength": 8,
+              "title": "Public address",
+              "type": "string"
+            }
+          },
+          "required": [
+            "GF_SECURITY_ADMIN_USER",
+            "GF_SECURITY_ADMIN_PASSWORD",
+            "GF_SERVER_ROOT_URL"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "GF_SECURITY_ADMIN_PASSWORD": "local-test-password-only",
+          "GF_SECURITY_ADMIN_USER": "admin",
+          "GF_SERVER_ROOT_URL": "http://localhost:3000/"
+        }
+      },
+      "resources": "small-2x",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 0,
+          "mode": "rw",
+          "source": "{{ home.path }}/grafana",
+          "type": "persist",
+          "uid": 472
+        }
+      }
     }
   }
 }

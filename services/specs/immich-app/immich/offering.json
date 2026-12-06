@@ -107,6 +107,88 @@
           "uid": 0
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keep the application data across instance stops and re-enrollment.",
+          "object": "service:home",
+          "options": "path=immich/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the app container on the medium size instead of small-2x, for long-term use by several people or larger volumes; it reads and writes the same immich/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 2283,
+          "service": "app"
+        }
+      ],
+      "environment": {
+        "app": {
+          "DB_PASSWORD": "{{ params.DB_PASSWORD }}"
+        },
+        "db": {
+          "POSTGRES_PASSWORD": "{{ params.DB_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "DB_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Keep this value whenever using the stored database backup. Save this value securely. Treat enrollment settings as sensitive; a password field does not make them a secret vault.",
+              "format": "password",
+              "minLength": 12,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "title": "Database password",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "DB_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "DB_PASSWORD": "catalog-local-db-password"
+        }
+      },
+      "resources": {
+        "app": "medium",
+        "db": "small",
+        "redis": "nano"
+      },
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [],
+          "gid": 0,
+          "mode": "rw",
+          "source": "{{ home.path }}/immich/library",
+          "type": "persist",
+          "uid": 0
+        },
+        "dbbackup": {
+          "exclude": [
+            "*.tmp"
+          ],
+          "gid": 0,
+          "mode": "rw",
+          "source": "{{ home.path }}/immich/db-backup",
+          "type": "persist",
+          "uid": 0
+        }
+      }
     }
   }
 }

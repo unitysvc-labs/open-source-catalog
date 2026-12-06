@@ -138,6 +138,108 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps MicroBin's database and attachments in the microbin folder of your home, so your uploads are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=microbin/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same microbin/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "microbin"
+        }
+      ],
+      "environment": {
+        "microbin": {
+          "MICROBIN_ADMIN_PASSWORD": "{{ params.MICROBIN_ADMIN_PASSWORD }}",
+          "MICROBIN_ADMIN_USERNAME": "{{ params.MICROBIN_ADMIN_USERNAME }}",
+          "MICROBIN_BASIC_AUTH_PASSWORD": "{{ params.MICROBIN_BASIC_AUTH_PASSWORD }}",
+          "MICROBIN_BASIC_AUTH_USERNAME": "{{ params.MICROBIN_BASIC_AUTH_USERNAME }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "MICROBIN_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the password of the admin page at /admin, which lists every upload, including unlisted ones, and can remove them. MicroBin reads it at each start, so changing it here changes the password and restarts the instance. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "MICROBIN_ADMIN_USERNAME": {
+              "default": "admin",
+              "description": "The user name for the admin page at /admin. MicroBin reads it at each start, so changing it here changes the name and restarts the instance.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9._-]+$",
+              "title": "Administrator name",
+              "type": "string"
+            },
+            "MICROBIN_BASIC_AUTH_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. The browser asks for the site user name and this password before MicroBin shows any page, so everyone who creates or reads uploads on this instance needs it. MicroBin reads it at each start, so changing it here changes the password and restarts the instance. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Site password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "MICROBIN_BASIC_AUTH_USERNAME": {
+              "default": "microbin",
+              "description": "The user name the browser asks for, with the site password, before MicroBin shows any page (HTTP basic authentication). MicroBin reads it at each start, so changing it here changes the name and restarts the instance.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9._-]+$",
+              "title": "Site user name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "MICROBIN_BASIC_AUTH_USERNAME",
+            "MICROBIN_BASIC_AUTH_PASSWORD",
+            "MICROBIN_ADMIN_USERNAME",
+            "MICROBIN_ADMIN_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "MICROBIN_ADMIN_PASSWORD": "local-test-admin-password",
+          "MICROBIN_ADMIN_USERNAME": "admin",
+          "MICROBIN_BASIC_AUTH_PASSWORD": "local-test-site-password",
+          "MICROBIN_BASIC_AUTH_USERNAME": "microbin"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-journal",
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/microbin",
+          "type": "persist"
+        }
+      }
     }
   }
 }

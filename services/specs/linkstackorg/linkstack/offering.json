@@ -116,6 +116,97 @@
           "uid": 100
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keep the application data across instance stops and re-enrollment.",
+          "object": "service:home",
+          "options": "path=linkstack/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same linkstack/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "linkstack"
+        }
+      ],
+      "environment": {
+        "linkstack": {
+          "LINKSTACK_ADMIN_EMAIL": "{{ params.LINKSTACK_ADMIN_EMAIL }}",
+          "LINKSTACK_ADMIN_PASSWORD": "{{ params.LINKSTACK_ADMIN_PASSWORD }}",
+          "LINKSTACK_PAGE_NAME": "{{ params.LINKSTACK_PAGE_NAME }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "LINKSTACK_ADMIN_EMAIL": {
+              "default": "owner@example.com",
+              "description": "First administrator login; used only when no database exists. No mail server is configured.",
+              "format": "email",
+              "title": "Administrator email",
+              "type": "string"
+            },
+            "LINKSTACK_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Creates the first administrator before the public server starts. Ignored on existing data; change an existing password inside LinkStack. Save it now: the platform stores it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Initial administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "LINKSTACK_PAGE_NAME": {
+              "default": "mylinks",
+              "description": "Initial administrator display name and page handle. Read only on the first installation.",
+              "maxLength": 25,
+              "minLength": 3,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "title": "Initial page name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "LINKSTACK_ADMIN_EMAIL",
+            "LINKSTACK_ADMIN_PASSWORD",
+            "LINKSTACK_PAGE_NAME"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "LINKSTACK_ADMIN_EMAIL": "owner@example.com",
+          "LINKSTACK_ADMIN_PASSWORD": "catalog-local-password-only",
+          "LINKSTACK_PAGE_NAME": "mylinks"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*.new",
+            "*-wal",
+            "*-shm",
+            "*-journal"
+          ],
+          "gid": 101,
+          "mode": "rw",
+          "source": "{{ home.path }}/linkstack",
+          "type": "persist",
+          "uid": 100
+        }
+      }
     }
   }
 }

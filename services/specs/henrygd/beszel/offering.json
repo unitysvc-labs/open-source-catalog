@@ -112,6 +112,84 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps the Beszel hub's database and key pair in the beszel folder of your home, so your systems, history and accounts are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=beszel/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same beszel/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8090,
+          "service": "beszel"
+        }
+      ],
+      "environment": {
+        "beszel": {
+          "USER_EMAIL": "{{ params.USER_EMAIL }}",
+          "USER_PASSWORD": "{{ params.USER_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "USER_EMAIL": {
+              "default": "admin@example.com",
+              "description": "The email address of the first account, used as its sign-in name. Beszel sends no mail to it here. The account is created only when the hub first runs on an empty data folder: if your home already holds a Beszel database (an earlier enrollment, or a later restart) this value is ignored and the existing accounts still apply.",
+              "format": "email",
+              "maxLength": 255,
+              "minLength": 3,
+              "title": "Sign-in email",
+              "type": "string"
+            },
+            "USER_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It becomes the password of the first account, and of the PocketBase administrator with the same email at /_/, only when the hub first runs on an empty data folder: if your home already holds a Beszel database (an earlier enrollment, or a later restart) this value is ignored and the existing passwords still apply. Change passwords in the PocketBase admin pages at /_/. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "maxLength": 71,
+              "minLength": 12,
+              "title": "Password",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "USER_EMAIL",
+            "USER_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "USER_EMAIL": "admin@example.com",
+          "USER_PASSWORD": "local-test-password-only"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/beszel",
+          "type": "persist"
+        }
+      }
     }
   }
 }

@@ -107,6 +107,80 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Dashy's configuration (conf.yml), its backups and any icons you add in the dashy folder of your home, so your dashboard is still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=dashy/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same dashy/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "dashy"
+        }
+      ],
+      "environment": {
+        "dashy": {
+          "BASIC_AUTH_PASSWORD": "{{ params.BASIC_AUTH_PASSWORD }}",
+          "BASIC_AUTH_USERNAME": "{{ params.BASIC_AUTH_USERNAME }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "BASIC_AUTH_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. Dashy asks for it, with the login name, before it shows or saves your configuration. It is read at every start, so changing it later and restarting the instance changes the login. Save it; it is also shown in the enrollment's instance details.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Login password",
+              "type": "string"
+            },
+            "BASIC_AUTH_USERNAME": {
+              "default": "admin",
+              "description": "The login name Dashy asks for, together with the password. It is read at every start.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9@.+_-]+$",
+              "title": "Login name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "BASIC_AUTH_USERNAME",
+            "BASIC_AUTH_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "BASIC_AUTH_PASSWORD": "local-test-password-only",
+          "BASIC_AUTH_USERNAME": "admin"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/dashy",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

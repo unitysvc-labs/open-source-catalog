@@ -121,6 +121,94 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Vaultwarden's database, its RSA keys and your attachments in the vaultwarden folder of your home, so your vault and users are still there when you stop, remove or re-enroll the instance. The vault contents are encrypted by your Bitwarden client; the keys that unlock them never reach the platform.",
+          "object": "service:home",
+          "options": "path=vaultwarden/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same vaultwarden/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 80,
+          "service": "vaultwarden"
+        }
+      ],
+      "environment": {
+        "vaultwarden": {
+          "ADMIN_TOKEN": "{{ params.ADMIN_TOKEN }}",
+          "DOMAIN": "{{ params.DOMAIN }}",
+          "SIGNUPS_ALLOWED": "{{ params.SIGNUPS_ALLOWED }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "ADMIN_TOKEN": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "The password of the admin page at /admin, which is how you invite users while sign-ups are closed. Generated for this enrollment; keep it or enter your own. A plain token works, but Vaultwarden logs a notice that it is insecure, because the token is stored as typed. For a stronger form paste an Argon2 PHC string (starting with $argon2id$) made with `vaultwarden hash` (docker run --rm -it vaultwarden/server /vaultwarden hash); then you sign in with the password you hashed, not with the string. Save it now: the platform keeps it as a secret and does not show it again. Changes apply when the instance restarts. If you later save settings on the admin page, Vaultwarden keeps them in its data folder and they take precedence over these parameters.",
+              "format": "password",
+              "minLength": 20,
+              "title": "Admin token",
+              "type": "string",
+              "writeOnly": true
+            },
+            "DOMAIN": {
+              "default": "https://instance.invalid",
+              "description": "The address of this instance, for example https://abc123.example.app (shown in the enrollment's instance details), with no trailing slash. Vaultwarden builds links and the WebAuthn (passkey, security-key) origin from it, so replace the placeholder with your instance address after the instance is created, then save; changing it restarts the instance and keeps your data, and the sessions of your signed-in devices are expected to end, so you sign in again. With the placeholder https://instance.invalid the server still accepts sign-ups, sign-ins and stored items, but security-key and passkey (WebAuthn) two-step login and the links Vaultwarden builds are expected not to work until you set the real address. The platform needs a value here.",
+              "pattern": "^https?://[^/\\s]+(/[^\\s]*)?$",
+              "title": "Instance address (DOMAIN)",
+              "type": "string"
+            },
+            "SIGNUPS_ALLOWED": {
+              "default": "false",
+              "description": "Whether anyone who can reach the address may create an account. The default, false, is safer for a password vault: add users yourself from the admin page (Users, then Invite User), and each invited person registers with that email. Set true only briefly, to create your own account, then set it back to false; changing it restarts the instance and keeps your data.",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "title": "Allow open sign-ups",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ADMIN_TOKEN",
+            "DOMAIN",
+            "SIGNUPS_ALLOWED"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "ADMIN_TOKEN": "local-test-admin-token-only",
+          "DOMAIN": "https://instance.invalid",
+          "SIGNUPS_ALLOWED": "false"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/vaultwarden",
+          "type": "persist"
+        }
+      }
     }
   }
 }

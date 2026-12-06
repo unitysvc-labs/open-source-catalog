@@ -110,6 +110,83 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps 2FAuth's database, signing keys and icons in the 2fauth folder of your home, so your accounts and users are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=2fauth/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same 2fauth/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8000,
+          "service": "2fauth"
+        }
+      ],
+      "environment": {
+        "2fauth": {
+          "APP_KEY": "{{ params.APP_KEY }}",
+          "APP_URL": "{{ params.APP_URL }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "APP_KEY": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "The encryption key of this 2FAuth instance: exactly 32 characters (letters, digits, - and _), or a Laravel key of the form base64:<44 characters>. Generated for this enrollment; keep it or enter your own. It signs sessions and sign-in tokens and encrypts stored secrets when encryption is turned on. It must stay the same for as long as you use the data: if it changes, everyone is signed out and, when encryption is on, the stored secrets cannot be read. Because your data lives in your home and outlasts the enrollment, SAVE THIS KEY NOW (the platform keeps it as a secret and does not show it again) and enter the same value when you enroll again; a new enrollment otherwise generates a different key.",
+              "format": "password",
+              "minLength": 32,
+              "pattern": "^([A-Za-z0-9_-]{32}|base64:[A-Za-z0-9+/]{43}=)$",
+              "title": "Encryption key (APP_KEY)",
+              "type": "string",
+              "writeOnly": true
+            },
+            "APP_URL": {
+              "default": "https://instance.invalid",
+              "description": "The address of this instance, for example https://abc123.example.app (shown in the enrollment's instance details). The sign-in and the code generator work without it; 2FAuth uses it to build links and for security-key (WebAuthn) sign-in and single sign-on, which do not work until it matches the address you use. Replace the placeholder with your instance address after the instance is created, then save; changing it restarts the instance and keeps your data. The placeholder https://instance.invalid is not a real address, because the platform needs a value here.",
+              "title": "Instance address (APP_URL)",
+              "type": "string"
+            }
+          },
+          "required": [
+            "APP_KEY",
+            "APP_URL"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "APP_KEY": "local-test-appkey-32chars-abcdef",
+          "APP_URL": "https://instance.invalid"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/2fauth",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

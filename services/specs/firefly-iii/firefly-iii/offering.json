@@ -123,6 +123,95 @@
           "uid": 33
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Firefly III's database and attached files in the firefly-iii folder of your home, so your accounts and transactions are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=firefly-iii/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same firefly-iii/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "firefly-iii"
+        }
+      ],
+      "environment": {
+        "firefly-iii": {
+          "APP_KEY": "{{ params.APP_KEY }}",
+          "TZ": "{{ params.TZ }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "APP_KEY": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "The application key of this Firefly III instance: exactly 32 characters (letters, digits, - and _). Generated for this enrollment; keep it or enter your own. It signs your sessions and encrypts the keys that sign API tokens, which are stored with your data. It is not your sign-in password. It must stay the same for as long as you use the data: if it changes, your accounts and transactions and your sign-in still work, but everyone is signed out and every API token and OAuth client token stops working for good and must be created again. Because your data lives in your home and outlasts the enrollment, enter the same value when you enroll again; a new enrollment otherwise generates a different key. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "maxLength": 32,
+              "minLength": 32,
+              "pattern": "^[A-Za-z0-9_-]{32}$",
+              "title": "Application key (APP_KEY)",
+              "type": "string",
+              "writeOnly": true
+            },
+            "TZ": {
+              "default": "UTC",
+              "description": "The instance's time zone, as an IANA name such as Europe/Amsterdam or America/Toronto. Firefly III uses it for the dates and times it records and shows. Changing it restarts the instance and keeps your data.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$",
+              "title": "Time zone",
+              "type": "string"
+            }
+          },
+          "required": [
+            "APP_KEY",
+            "TZ"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "APP_KEY": "LocalTestKeyOf32CharsExactly_0-9",
+          "TZ": "UTC"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "database": {
+          "exclude": [
+            "*-journal",
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 33,
+          "mode": "rw",
+          "source": "{{ home.path }}/firefly-iii/database",
+          "type": "persist",
+          "uid": 33
+        },
+        "upload": {
+          "gid": 33,
+          "mode": "rw",
+          "source": "{{ home.path }}/firefly-iii/upload",
+          "type": "persist",
+          "uid": 33
+        }
+      }
     }
   }
 }

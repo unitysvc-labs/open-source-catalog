@@ -125,6 +125,98 @@
           "uid": 33
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps DokuWiki's pages, media, old revisions, settings, users and installed plugins in the dokuwiki folder of your home, so your wiki is still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=dokuwiki/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same dokuwiki/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "dokuwiki"
+        }
+      ],
+      "environment": {
+        "dokuwiki": {
+          "DOKUWIKI_ADMIN_PASSWORD": "{{ params.DOKUWIKI_ADMIN_PASSWORD }}",
+          "DOKUWIKI_ADMIN_USER": "{{ params.DOKUWIKI_ADMIN_USER }}",
+          "DOKUWIKI_TITLE": "{{ params.DOKUWIKI_TITLE }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "DOKUWIKI_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It becomes the administrator's password only when DokuWiki is first set up: your wiki lives in your home, so if it is already set up (an earlier enrollment, or a later restart) this value is ignored and the existing password still applies. Change the password in DokuWiki under Update Profile. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "DOKUWIKI_ADMIN_USER": {
+              "default": "admin",
+              "description": "The administrator's login name, created when DokuWiki is first set up: lower-case letters and digits, which may be joined by a dot, hyphen or underscore. It is ignored once the wiki is set up; manage users in DokuWiki's User Manager.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+              "title": "Administrator name",
+              "type": "string"
+            },
+            "DOKUWIKI_TITLE": {
+              "default": "My Wiki",
+              "description": "The name shown at the top of every page. It is used only when DokuWiki is first set up; change it later in DokuWiki under Admin > Configuration Settings.",
+              "maxLength": 100,
+              "minLength": 2,
+              "title": "Wiki title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "DOKUWIKI_TITLE",
+            "DOKUWIKI_ADMIN_USER",
+            "DOKUWIKI_ADMIN_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "DOKUWIKI_ADMIN_PASSWORD": "local-test-password-only",
+          "DOKUWIKI_ADMIN_USER": "admin",
+          "DOKUWIKI_TITLE": "My Wiki"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "storage": {
+          "exclude": [
+            "data/cache",
+            "data/locks",
+            "data/tmp",
+            "data/log"
+          ],
+          "gid": 33,
+          "mode": "rw",
+          "source": "{{ home.path }}/dokuwiki",
+          "type": "persist",
+          "uid": 33
+        }
+      }
     }
   }
 }

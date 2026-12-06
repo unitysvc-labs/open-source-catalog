@@ -101,6 +101,74 @@
           "uid": 100
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Kanboard's database and attached files in the kanboard folder of your home, so your projects are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=kanboard/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same kanboard/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 80,
+          "service": "kanboard"
+        }
+      ],
+      "environment": {
+        "kanboard": {
+          "KANBOARD_ADMIN_PASSWORD": "{{ params.KANBOARD_ADMIN_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "KANBOARD_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own, without spaces. It becomes the password of the built-in administrator, `admin`, only when Kanboard first creates its database: your data lives in your home, so if the database already exists (an earlier enrollment, or a later restart) this value is ignored and the existing password still applies. Change the password in Kanboard's own user settings. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "pattern": "^\\S+$",
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "KANBOARD_ADMIN_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "KANBOARD_ADMIN_PASSWORD": "local-test-password-only"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 101,
+          "mode": "rw",
+          "source": "{{ home.path }}/kanboard",
+          "type": "persist",
+          "uid": 100
+        }
+      }
     }
   }
 }

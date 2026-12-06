@@ -48,6 +48,21 @@
       ],
       "resources": "nano",
       "type": "enrollable"
+    },
+    "pro": {
+      "access_method": "container",
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it keeps no data between runs, so switching from base loses nothing.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 80,
+          "service": "drawdb"
+        }
+      ],
+      "resources": "small",
+      "type": "enrollable"
     }
   }
 }

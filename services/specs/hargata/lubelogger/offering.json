@@ -125,6 +125,97 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps LubeLogger's database, uploaded files and settings in the lubelogger folder of your home, so your vehicles and records are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=lubelogger/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same lubelogger/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "lubelogger"
+        }
+      ],
+      "environment": {
+        "lubelogger": {
+          "LC_ALL": "{{ params.LC_ALL }}",
+          "ROOT_USER_NAME": "{{ params.ROOT_USER_NAME }}",
+          "ROOT_USER_PASSWORD": "{{ params.ROOT_USER_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "LC_ALL": {
+              "default": "en_US.UTF-8",
+              "description": "The locale LubeLogger uses for the currency symbol, number format and date format, for example en_US.UTF-8, en_GB.UTF-8 or de_DE.UTF-8. Changing it restarts the instance and keeps your data.",
+              "pattern": "^[a-z]{2,3}_[A-Z]{2}\\.UTF-8$",
+              "title": "Locale",
+              "type": "string"
+            },
+            "ROOT_USER_NAME": {
+              "default": "admin",
+              "description": "The root user's sign-in name, without spaces or colons. It applies together with the root password, under the same conditions.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[^\\s:]+$",
+              "title": "Root user name",
+              "type": "string"
+            },
+            "ROOT_USER_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own, without spaces or colons. It is the root user's password until LubeLogger stores its own copy of the sign-in settings in your data, which it does the first time the root user saves any setting: your data lives in your home, so from then on (a later restart, or a later enrollment) this value is ignored and the stored password still applies. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "pattern": "^[^\\s:]+$",
+              "title": "Root password",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "ROOT_USER_NAME",
+            "ROOT_USER_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "LC_ALL": "en_US.UTF-8",
+          "ROOT_USER_NAME": "admin",
+          "ROOT_USER_PASSWORD": "local-test-password-only"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-log.db"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/lubelogger/data",
+          "type": "persist"
+        },
+        "keys": {
+          "mode": "rw",
+          "source": "{{ home.path }}/lubelogger/keys",
+          "type": "persist"
+        }
+      }
     }
   }
 }

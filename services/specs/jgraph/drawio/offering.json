@@ -72,6 +72,46 @@
       },
       "resources": "nano",
       "type": "enrollable"
+    },
+    "pro": {
+      "access_method": "container",
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it keeps no data between runs, so switching from base loses nothing.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "drawio"
+        }
+      ],
+      "environment": {
+        "drawio": {
+          "DRAWIO_LANG": "{{ params.DRAWIO_LANG }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "DRAWIO_LANG": {
+              "default": "en",
+              "description": "Default language of the editor as a draw.io language code, for example en, de, es, fr, pt-br or zh. A visitor can still change it in the editor's Language menu. Read at start, so changing it restarts the instance.",
+              "pattern": "^[A-Za-z]{2,3}(-[A-Za-z]{2})?$",
+              "title": "Default language",
+              "type": "string"
+            }
+          },
+          "required": [
+            "DRAWIO_LANG"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "DRAWIO_LANG": "en"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable"
     }
   }
 }

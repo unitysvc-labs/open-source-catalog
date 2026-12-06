@@ -75,6 +75,49 @@
           "uid": 65534
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps PrivateBin's encrypted pastes and its server salt in the privatebin folder of your home, so paste links still work when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=privatebin/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same privatebin/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "privatebin"
+        }
+      ],
+      "params": {
+        "schema": {
+          "properties": {},
+          "type": "object"
+        },
+        "testing_defaults": {}
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "gid": 82,
+          "mode": "rw",
+          "source": "{{ home.path }}/privatebin",
+          "type": "persist",
+          "uid": 65534
+        }
+      }
     }
   }
 }
