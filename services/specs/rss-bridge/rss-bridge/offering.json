@@ -96,6 +96,70 @@
       },
       "resources": "nano",
       "type": "enrollable"
+    },
+    "pro": {
+      "access_method": "container",
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it keeps no data between runs, so switching from base loses nothing.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 80,
+          "service": "rss-bridge"
+        }
+      ],
+      "environment": {
+        "rss-bridge": {
+          "RSSBRIDGE_authentication_password": "{{ params.RSSBRIDGE_authentication_password }}",
+          "RSSBRIDGE_authentication_username": "{{ params.RSSBRIDGE_authentication_username }}",
+          "RSSBRIDGE_system_enabled_bridges": "{{ params.RSSBRIDGE_system_enabled_bridges }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "RSSBRIDGE_authentication_password": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. Every request to the instance must carry it. Save it now: the platform keeps it as a secret and does not show it again. Changing it restarts the instance.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Sign-in password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "RSSBRIDGE_authentication_username": {
+              "default": "admin",
+              "description": "The user name for the instance's HTTP basic authentication.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9._-]+$",
+              "title": "Sign-in name",
+              "type": "string"
+            },
+            "RSSBRIDGE_system_enabled_bridges": {
+              "default": "*",
+              "description": "Which bridges the instance offers: `*` for all of them, or a comma-separated list of bridge names such as `Youtube,Reddit,FeedMerge` (the names upstream lists in its configuration file). Anything else is hidden and refused. Changing it restarts the instance.",
+              "minLength": 1,
+              "title": "Enabled bridges",
+              "type": "string"
+            }
+          },
+          "required": [
+            "RSSBRIDGE_authentication_username",
+            "RSSBRIDGE_authentication_password",
+            "RSSBRIDGE_system_enabled_bridges"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "RSSBRIDGE_authentication_password": "local-test-password-only",
+          "RSSBRIDGE_authentication_username": "admin",
+          "RSSBRIDGE_system_enabled_bridges": "*"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable"
     }
   }
 }

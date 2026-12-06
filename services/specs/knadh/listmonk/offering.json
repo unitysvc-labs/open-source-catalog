@@ -132,6 +132,104 @@
           "uid": 0
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps listmonk's PostgreSQL database and uploaded media in the storage of this enrollment, so your subscribers, lists and campaigns are still there when the instance is stopped or restarted.",
+          "object": "service:storage",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the app container on the small size instead of nano, for long-term use by several people or larger volumes; its data stays with the enrollment's own storage, so a pro enrollment starts empty: copy out what you want to keep before you switch from base.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 9000,
+          "service": "app"
+        }
+      ],
+      "environment": {
+        "app": {
+          "LISTMONK_ADMIN_PASSWORD": "{{ params.LISTMONK_ADMIN_PASSWORD }}",
+          "LISTMONK_ADMIN_USER": "{{ params.LISTMONK_ADMIN_USER }}",
+          "LISTMONK_db__password": "{{ params.DB_PASSWORD }}"
+        },
+        "db": {
+          "POSTGRES_PASSWORD": "{{ params.DB_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "DB_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Password of the stack's PostgreSQL database, used by listmonk to connect to it. Keep the generated value. The database is reachable only from inside the instance.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Database password",
+              "type": "string"
+            },
+            "LISTMONK_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the Super Admin's password only when listmonk first creates its database; afterwards change it in listmonk's own settings. Save it; it is also shown in the enrollment's instance details.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string"
+            },
+            "LISTMONK_ADMIN_USER": {
+              "default": "admin",
+              "description": "The Super Admin's user name, created on the first start. It is used only when listmonk first creates its database; on later starts of the same enrollment the existing users still apply.",
+              "maxLength": 100,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9@.+_-]+$",
+              "title": "Administrator name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "LISTMONK_ADMIN_USER",
+            "LISTMONK_ADMIN_PASSWORD",
+            "DB_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "DB_PASSWORD": "local-test-db-password",
+          "LISTMONK_ADMIN_PASSWORD": "local-test-password-only",
+          "LISTMONK_ADMIN_USER": "admin"
+        }
+      },
+      "resources": {
+        "app": "small",
+        "db": "nano"
+      },
+      "type": "enrollable",
+      "volumes": {
+        "dbbackup": {
+          "exclude": [
+            "*.tmp"
+          ],
+          "mode": "rw",
+          "source": "{{ storage.path }}/db-backup",
+          "type": "persist"
+        },
+        "uploads": {
+          "gid": 0,
+          "mode": "rw",
+          "source": "{{ storage.path }}/uploads",
+          "type": "persist",
+          "uid": 0
+        }
+      }
     }
   }
 }

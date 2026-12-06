@@ -135,6 +135,116 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keep Open WebUI users, chats, settings and uploaded files in this enrollment’s storage between instance stops.",
+          "object": "service:storage",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small-2x size instead of small, for long-term use by several people or larger volumes; its data stays with the enrollment's own storage, so a pro enrollment starts empty: copy out what you want to keep before you switch from base.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "web"
+        }
+      ],
+      "environment": {
+        "web": {
+          "OPENAI_API_BASE_URL": "{{ params.OPENAI_API_BASE_URL }}",
+          "OPENAI_API_KEY": "{{ params.OPENAI_API_KEY }}",
+          "WEBUI_ADMIN_EMAIL": "{{ params.WEBUI_ADMIN_EMAIL }}",
+          "WEBUI_ADMIN_PASSWORD": "{{ params.WEBUI_ADMIN_PASSWORD }}",
+          "WEBUI_SECRET_KEY": "{{ params.WEBUI_SECRET_KEY }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "OPENAI_API_BASE_URL": {
+              "default": "https://api.openai.com/v1",
+              "description": "Externally reachable OpenAI-compatible model API base URL, including its version path, for example https://api.openai.com/v1. This is a model provider connection, not the Open WebUI address. Changing it restarts the instance.",
+              "pattern": "^https?://[^\\s;]+$",
+              "title": "Model provider base URL",
+              "type": "string"
+            },
+            "OPENAI_API_KEY": {
+              "description": "Your own key for the model provider above. No model credits are included; provider usage is billed separately. For an API that deliberately needs no key, enter unused. This value is forwarded to that provider. Changing it restarts the instance; store it securely.",
+              "format": "password",
+              "minLength": 1,
+              "title": "Model provider API key",
+              "type": "string",
+              "writeOnly": true
+            },
+            "WEBUI_ADMIN_EMAIL": {
+              "default": "admin@example.com",
+              "description": "Login identifier for the administrator created only when the database has no users. Use your own address if desired. Changing this setting later does not rename or replace an existing account.",
+              "format": "email",
+              "title": "Administrator email",
+              "type": "string"
+            },
+            "WEBUI_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Save the generated value before completing enrollment. Used only when the database has no users; later changes here do not reset an account. Change an existing password in Open WebUI. Treat enrollment settings as sensitive; password formatting does not make them a secret vault.",
+              "format": "password",
+              "maxLength": 64,
+              "minLength": 12,
+              "title": "Initial administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "WEBUI_SECRET_KEY": {
+              "default": "{{ token_urlsafe(48) }}",
+              "description": "Keep this generated value unchanged across starts. Open WebUI uses it for signed credentials and protected application data; changing it invalidates sessions and may make encrypted settings unreadable. Save it securely.",
+              "format": "password",
+              "minLength": 32,
+              "title": "Application secret key",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "WEBUI_ADMIN_EMAIL",
+            "WEBUI_ADMIN_PASSWORD",
+            "WEBUI_SECRET_KEY",
+            "OPENAI_API_BASE_URL",
+            "OPENAI_API_KEY"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "OPENAI_API_BASE_URL": "https://example.invalid/v1",
+          "OPENAI_API_KEY": "local-test-provider-key-only",
+          "WEBUI_ADMIN_EMAIL": "owner@example.com",
+          "WEBUI_ADMIN_PASSWORD": "local-test-password-only",
+          "WEBUI_SECRET_KEY": "local-test-secret-only-0123456789abcdef0123456789"
+        }
+      },
+      "resources": "small-2x",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "cache/**",
+            "*-wal",
+            "*-shm",
+            "*-journal"
+          ],
+          "mode": "rw",
+          "source": "{{ storage.path }}/data",
+          "type": "persist"
+        }
+      }
     }
   }
 }

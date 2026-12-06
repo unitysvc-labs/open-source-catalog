@@ -89,6 +89,61 @@
       },
       "resources": "nano",
       "type": "enrollable"
+    },
+    "pro": {
+      "access_method": "container",
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it keeps no data between runs, so switching from base loses nothing.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8025,
+          "service": "mailpit"
+        }
+      ],
+      "environment": {
+        "mailpit": {
+          "MP_UI_AUTH": "{{ params.MP_UI_USER }}:{{ params.MP_UI_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "MP_UI_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own, using letters, digits, dot, underscore, hyphen or tilde. Mailpit asks for it, with the sign-in name, on the web interface and on every API call, including the send API. Changing it restarts the instance, which empties the inbox. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "maxLength": 128,
+              "minLength": 12,
+              "pattern": "^[A-Za-z0-9._~-]+$",
+              "title": "Sign-in password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "MP_UI_USER": {
+              "default": "admin",
+              "description": "The user name for the web interface and the API (HTTP basic authentication). It cannot contain a colon or a space.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9@._+-]+$",
+              "title": "Sign-in name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "MP_UI_USER",
+            "MP_UI_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "MP_UI_PASSWORD": "local-test-password-only",
+          "MP_UI_USER": "admin"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable"
     }
   }
 }

@@ -53,6 +53,28 @@
       },
       "resources": "small",
       "type": "enrollable"
+    },
+    "pro": {
+      "access_method": "container",
+      "description": "The same private instance with the instance on the small-2x size instead of small, for long-term use by several people or larger volumes; it keeps no data between runs, so switching from base loses nothing.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "stirling-pdf"
+        }
+      ],
+      "params": {
+        "schema": {
+          "properties": {},
+          "type": "object"
+        },
+        "testing_defaults": {}
+      },
+      "resources": "small-2x",
+      "type": "enrollable"
     }
   }
 }

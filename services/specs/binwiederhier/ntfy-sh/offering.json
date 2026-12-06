@@ -373,6 +373,343 @@
       },
       "resources": "nano",
       "type": "enrollable"
+    },
+    "pro": {
+      "access_method": "container",
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it keeps no data between runs, so switching from base loses nothing.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "api",
+          "path": "/",
+          "port": 80,
+          "service": "ntfy"
+        }
+      ],
+      "environment": {
+        "ntfy": {
+          "NTFY_ATTACHMENT_EXPIRY_DURATION": "{{ params.NTFY_ATTACHMENT_EXPIRY_DURATION }}",
+          "NTFY_ATTACHMENT_FILE_SIZE_LIMIT": "{{ params.NTFY_ATTACHMENT_FILE_SIZE_LIMIT }}",
+          "NTFY_ATTACHMENT_TOTAL_SIZE_LIMIT": "{{ params.NTFY_ATTACHMENT_TOTAL_SIZE_LIMIT }}",
+          "NTFY_AUTH_ACCESS_CACHE": "{{ params.NTFY_AUTH_ACCESS_CACHE }}",
+          "NTFY_AUTH_TOKENS": "admin:{{ params.NTFY_ACCESS_TOKEN }}:enrollment",
+          "NTFY_AUTH_USERS": "admin:$2a$10$oGEA5sTZZVcFOpiqyGaTn.qJ/XvvZbnEdq05hW9T5OEmh9S5IiY2q:admin",
+          "NTFY_BAN_THRESHOLD": "{{ params.NTFY_BAN_THRESHOLD }}",
+          "NTFY_BAN_WEIGHTS": "{{ params.NTFY_BAN_WEIGHTS }}",
+          "NTFY_BAN_WINDOW": "{{ params.NTFY_BAN_WINDOW }}",
+          "NTFY_CACHE_BATCH_SIZE": "{{ params.NTFY_CACHE_BATCH_SIZE }}",
+          "NTFY_CACHE_BATCH_TIMEOUT": "{{ params.NTFY_CACHE_BATCH_TIMEOUT }}",
+          "NTFY_CACHE_DURATION": "{{ params.NTFY_CACHE_DURATION }}",
+          "NTFY_ENABLE_LOGIN": "{{ params.NTFY_ENABLE_LOGIN }}",
+          "NTFY_ENABLE_RESERVATIONS": "{{ params.NTFY_ENABLE_RESERVATIONS }}",
+          "NTFY_ENABLE_SIGNUP": "{{ params.NTFY_ENABLE_SIGNUP }}",
+          "NTFY_GLOBAL_TOPIC_LIMIT": "{{ params.NTFY_GLOBAL_TOPIC_LIMIT }}",
+          "NTFY_KEEPALIVE_INTERVAL": "{{ params.NTFY_KEEPALIVE_INTERVAL }}",
+          "NTFY_LOG_FORMAT": "{{ params.NTFY_LOG_FORMAT }}",
+          "NTFY_LOG_LEVEL": "{{ params.NTFY_LOG_LEVEL }}",
+          "NTFY_MANAGER_INTERVAL": "{{ params.NTFY_MANAGER_INTERVAL }}",
+          "NTFY_MESSAGE_DELAY_LIMIT": "{{ params.NTFY_MESSAGE_DELAY_LIMIT }}",
+          "NTFY_MESSAGE_SIZE_LIMIT": "{{ params.NTFY_MESSAGE_SIZE_LIMIT }}",
+          "NTFY_PROXY_FORWARDED_HEADER": "{{ params.NTFY_PROXY_FORWARDED_HEADER }}",
+          "NTFY_REQUIRE_LOGIN": "{{ params.NTFY_REQUIRE_LOGIN }}",
+          "NTFY_SMTP_SENDER_VERIFY": "{{ params.NTFY_SMTP_SENDER_VERIFY }}",
+          "NTFY_VISITOR_ATTACHMENT_DAILY_BANDWIDTH_LIMIT": "{{ params.NTFY_VISITOR_ATTACHMENT_DAILY_BANDWIDTH_LIMIT }}",
+          "NTFY_VISITOR_ATTACHMENT_TOTAL_SIZE_LIMIT": "{{ params.NTFY_VISITOR_ATTACHMENT_TOTAL_SIZE_LIMIT }}",
+          "NTFY_VISITOR_EMAIL_LIMIT_BURST": "{{ params.NTFY_VISITOR_EMAIL_LIMIT_BURST }}",
+          "NTFY_VISITOR_EMAIL_LIMIT_REPLENISH": "{{ params.NTFY_VISITOR_EMAIL_LIMIT_REPLENISH }}",
+          "NTFY_VISITOR_PREFIX_BITS_IPV4": "{{ params.NTFY_VISITOR_PREFIX_BITS_IPV4 }}",
+          "NTFY_VISITOR_PREFIX_BITS_IPV6": "{{ params.NTFY_VISITOR_PREFIX_BITS_IPV6 }}",
+          "NTFY_VISITOR_REQUEST_LIMIT_BURST": "{{ params.NTFY_VISITOR_REQUEST_LIMIT_BURST }}",
+          "NTFY_VISITOR_REQUEST_LIMIT_REPLENISH": "{{ params.NTFY_VISITOR_REQUEST_LIMIT_REPLENISH }}",
+          "NTFY_VISITOR_SUBSCRIBER_RATE_LIMITING": "{{ params.NTFY_VISITOR_SUBSCRIBER_RATE_LIMITING }}",
+          "NTFY_VISITOR_SUBSCRIPTION_LIMIT": "{{ params.NTFY_VISITOR_SUBSCRIPTION_LIMIT }}",
+          "NTFY_VISITOR_TOPIC_CREATION_LIMIT_BURST": "{{ params.NTFY_VISITOR_TOPIC_CREATION_LIMIT_BURST }}",
+          "NTFY_VISITOR_TOPIC_CREATION_LIMIT_REPLENISH": "{{ params.NTFY_VISITOR_TOPIC_CREATION_LIMIT_REPLENISH }}",
+          "NTFY_WEB_PUSH_EXPIRY_DURATION": "{{ params.NTFY_WEB_PUSH_EXPIRY_DURATION }}",
+          "NTFY_WEB_PUSH_EXPIRY_WARNING_DURATION": "{{ params.NTFY_WEB_PUSH_EXPIRY_WARNING_DURATION }}",
+          "NTFY_WEB_ROOT": "{{ params.NTFY_WEB_ROOT }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "NTFY_ACCESS_TOKEN": {
+              "default": "tk_{{ token_urlsafe(21) }}0",
+              "description": "Generated for this enrollment; keep it or enter your own (the form tk_ followed by 29 letters, digits, - or _). It is the Bearer token for publishing to and subscribing from your instance, and without it every request is denied. Save it now: the platform keeps it as a secret and does not show it again. Changing it later restarts the instance.",
+              "format": "password",
+              "pattern": "^tk_[-_A-Za-z0-9]{29}$",
+              "title": "Access token",
+              "type": "string",
+              "writeOnly": true
+            },
+            "NTFY_ATTACHMENT_EXPIRY_DURATION": {
+              "default": "3h",
+              "description": "Duration after which uploaded attachments will be deleted (e.g. 3h, 20h). Capped at cache-duration. Strongly affects visitor-attachment-total-size-limit. (NTFY option attachment-expiry-duration; format: duration).",
+              "title": "attachment-expiry-duration",
+              "type": "string"
+            },
+            "NTFY_ATTACHMENT_FILE_SIZE_LIMIT": {
+              "default": "15M",
+              "description": "Per-file attachment size limit (e.g. 300k, 2M, 100M). Larger attachment will be rejected. (NTFY option attachment-file-size-limit; format: size).",
+              "title": "attachment-file-size-limit",
+              "type": "string"
+            },
+            "NTFY_ATTACHMENT_TOTAL_SIZE_LIMIT": {
+              "default": "5G",
+              "description": "Limit of the on-disk attachment cache directory. If the limits is exceeded, new attachments will be rejected. (NTFY option attachment-total-size-limit; format: size).",
+              "title": "attachment-total-size-limit",
+              "type": "string"
+            },
+            "NTFY_AUTH_ACCESS_CACHE": {
+              "default": "false",
+              "description": "Enables an in-memory ACL cache so authorization checks no longer hit the database. Only worth enabling on high-volume servers. (NTFY option auth-access-cache; format: bool).",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "auth-access-cache",
+              "type": "string"
+            },
+            "NTFY_BAN_THRESHOLD": {
+              "default": "100",
+              "description": "Abuse ban-feed: weighted strikes per ban-window before a prefix is written to ban-file (NTFY option ban-threshold; format: number).",
+              "title": "ban-threshold",
+              "type": "string"
+            },
+            "NTFY_BAN_WEIGHTS": {
+              "default": "42909:2,50701:0.05,41002:0.05",
+              "description": "Abuse ban-feed: per-code strike weights (exact code, family 429, or ; longest match wins; 0 exempts). See Banning bad actors (NTFY option ban-weights; format: list of KEY:WEIGHT).",
+              "title": "ban-weights",
+              "type": "string"
+            },
+            "NTFY_BAN_WINDOW": {
+              "default": "10m",
+              "description": "Abuse ban-feed: rolling window over which weighted strikes are counted, per IP prefix (NTFY option ban-window; format: duration).",
+              "title": "ban-window",
+              "type": "string"
+            },
+            "NTFY_CACHE_BATCH_SIZE": {
+              "default": "0",
+              "description": "Max size of messages to batch together when writing to message cache (if zero, writes are synchronous) (NTFY option cache-batch-size; format: int).",
+              "title": "cache-batch-size",
+              "type": "string"
+            },
+            "NTFY_CACHE_BATCH_TIMEOUT": {
+              "default": "0s",
+              "description": "Timeout for batched async writes to the message cache (if zero, writes are synchronous) (NTFY option cache-batch-timeout; format: duration).",
+              "title": "cache-batch-timeout",
+              "type": "string"
+            },
+            "NTFY_CACHE_DURATION": {
+              "default": "12h",
+              "description": "Duration for which messages will be buffered before they are deleted. This is required to support the since=... and poll=1 parameter. Set this to 0 to disable the cache entirely. (NTFY option cache-duration; format: duration).",
+              "title": "cache-duration",
+              "type": "string"
+            },
+            "NTFY_ENABLE_LOGIN": {
+              "default": "false",
+              "description": "Allows users to log in via the web app, or API (NTFY option enable-login; format: boolean (true or false)).",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "enable-login",
+              "type": "string"
+            },
+            "NTFY_ENABLE_RESERVATIONS": {
+              "default": "false",
+              "description": "Allows users to reserve topics (if their tier allows it) (NTFY option enable-reservations; format: boolean (true or false)).",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "enable-reservations",
+              "type": "string"
+            },
+            "NTFY_ENABLE_SIGNUP": {
+              "default": "false",
+              "description": "Allows users to sign up via the web app, or API (NTFY option enable-signup; format: boolean (true or false)).",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "enable-signup",
+              "type": "string"
+            },
+            "NTFY_GLOBAL_TOPIC_LIMIT": {
+              "default": "15000",
+              "description": "Rate limiting: Total number of topics before the server rejects new topics. (NTFY option global-topic-limit; format: number).",
+              "title": "global-topic-limit",
+              "type": "string"
+            },
+            "NTFY_KEEPALIVE_INTERVAL": {
+              "default": "45s",
+              "description": "Interval in which keepalive messages are sent to the client. This is to prevent intermediaries closing the connection for inactivity. Note that the Android app has a hardcoded timeout at 77s, so it should be less than that. (NTFY option keepalive-interval; format: duration).",
+              "title": "keepalive-interval",
+              "type": "string"
+            },
+            "NTFY_LOG_FORMAT": {
+              "default": "text",
+              "description": "Defines the output format, can be text or json (NTFY option log-format; format: string).",
+              "title": "log-format",
+              "type": "string"
+            },
+            "NTFY_LOG_LEVEL": {
+              "default": "info",
+              "description": "Defines the default log level, can be one of trace, debug, info, warn or error (NTFY option log-level; format: string).",
+              "title": "log-level",
+              "type": "string"
+            },
+            "NTFY_MANAGER_INTERVAL": {
+              "default": "1m",
+              "description": "Interval in which the manager prunes old messages, deletes topics and prints the stats. (NTFY option manager-interval; format: duration).",
+              "title": "manager-interval",
+              "type": "string"
+            },
+            "NTFY_MESSAGE_DELAY_LIMIT": {
+              "default": "3d",
+              "description": "Amount of time a message can be scheduled into the future when using the Delay header (NTFY option message-delay-limit; format: duration).",
+              "title": "message-delay-limit",
+              "type": "string"
+            },
+            "NTFY_MESSAGE_SIZE_LIMIT": {
+              "default": "4K",
+              "description": "The size limit for the message body. Please note that this is largely untested, and that FCM/APNS have limits around 4KB. If you increase this size limit, FCM and APNS will NOT work for large messages. (NTFY option message-size-limit; format: size).",
+              "title": "message-size-limit",
+              "type": "string"
+            },
+            "NTFY_PROXY_FORWARDED_HEADER": {
+              "default": "X-Forwarded-For",
+              "description": "Use specified header to determine visitor IP address (for rate limiting) (NTFY option proxy-forwarded-header; format: string).",
+              "title": "proxy-forwarded-header",
+              "type": "string"
+            },
+            "NTFY_REQUIRE_LOGIN": {
+              "default": "false",
+              "description": "All actions via the web app require a login (NTFY option require-login; format: boolean (true or false)).",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "require-login",
+              "type": "string"
+            },
+            "NTFY_SMTP_SENDER_VERIFY": {
+              "default": "false",
+              "description": "If true, require verified email addresses for email notifications; anonymous email sending is disabled (NTFY option smtp-sender-verify; format: bool).",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "smtp-sender-verify",
+              "type": "string"
+            },
+            "NTFY_VISITOR_ATTACHMENT_DAILY_BANDWIDTH_LIMIT": {
+              "default": "500M",
+              "description": "Rate limiting: Total daily traffic limit per visitor, covering attachment downloads/uploads and messages replayed from the cache by poll requests. This is to protect your bandwidth costs from exploding. (NTFY option visitor-attachment-daily-bandwidth-limit; format: size).",
+              "title": "visitor-attachment-daily-bandwidth-limit",
+              "type": "string"
+            },
+            "NTFY_VISITOR_ATTACHMENT_TOTAL_SIZE_LIMIT": {
+              "default": "100M",
+              "description": "Rate limiting: Total storage limit used for attachments per visitor, for all attachments combined. Storage is freed after attachments expire. See attachment-expiry-duration. (NTFY option visitor-attachment-total-size-limit; format: size).",
+              "title": "visitor-attachment-total-size-limit",
+              "type": "string"
+            },
+            "NTFY_VISITOR_EMAIL_LIMIT_BURST": {
+              "default": "16",
+              "description": "Rate limiting:Initial limit of e-mails per visitor (NTFY option visitor-email-limit-burst; format: number).",
+              "title": "visitor-email-limit-burst",
+              "type": "string"
+            },
+            "NTFY_VISITOR_EMAIL_LIMIT_REPLENISH": {
+              "default": "1h",
+              "description": "Rate limiting: Strongly related to visitor-email-limit-burst: The rate at which the bucket is refilled (NTFY option visitor-email-limit-replenish; format: duration).",
+              "title": "visitor-email-limit-replenish",
+              "type": "string"
+            },
+            "NTFY_VISITOR_PREFIX_BITS_IPV4": {
+              "default": "32",
+              "description": "Rate limiting: Number of bits to use for IPv4 visitor prefix, e.g. 24 for /24 (NTFY option visitor-prefix-bits-ipv4; format: number).",
+              "title": "visitor-prefix-bits-ipv4",
+              "type": "string"
+            },
+            "NTFY_VISITOR_PREFIX_BITS_IPV6": {
+              "default": "64",
+              "description": "Rate limiting: Number of bits to use for IPv6 visitor prefix, e.g. 48 for /48 (NTFY option visitor-prefix-bits-ipv6; format: number).",
+              "title": "visitor-prefix-bits-ipv6",
+              "type": "string"
+            },
+            "NTFY_VISITOR_REQUEST_LIMIT_BURST": {
+              "default": "60",
+              "description": "Rate limiting: Allowed GET/PUT/POST requests per second, per visitor. This setting is the initial bucket of requests each visitor has (NTFY option visitor-request-limit-burst; format: number).",
+              "title": "visitor-request-limit-burst",
+              "type": "string"
+            },
+            "NTFY_VISITOR_REQUEST_LIMIT_REPLENISH": {
+              "default": "5s",
+              "description": "Rate limiting: Strongly related to visitor-request-limit-burst: The rate at which the bucket is refilled (NTFY option visitor-request-limit-replenish; format: duration).",
+              "title": "visitor-request-limit-replenish",
+              "type": "string"
+            },
+            "NTFY_VISITOR_SUBSCRIBER_RATE_LIMITING": {
+              "default": "false",
+              "description": "Rate limiting: Enables subscriber-based rate limiting (NTFY option visitor-subscriber-rate-limiting; format: bool).",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "visitor-subscriber-rate-limiting",
+              "type": "string"
+            },
+            "NTFY_VISITOR_SUBSCRIPTION_LIMIT": {
+              "default": "30",
+              "description": "Rate limiting: Number of subscriptions per visitor (IP address) (NTFY option visitor-subscription-limit; format: number).",
+              "title": "visitor-subscription-limit",
+              "type": "string"
+            },
+            "NTFY_VISITOR_TOPIC_CREATION_LIMIT_BURST": {
+              "default": "100",
+              "description": "Rate limiting: Initial bucket of new topic creations per visitor. 0 disables the limit. (NTFY option visitor-topic-creation-limit-burst; format: number).",
+              "title": "visitor-topic-creation-limit-burst",
+              "type": "string"
+            },
+            "NTFY_VISITOR_TOPIC_CREATION_LIMIT_REPLENISH": {
+              "default": "1m",
+              "description": "Rate limiting: Rate at which the per-visitor topic-creation bucket is refilled (one new topic per x). (NTFY option visitor-topic-creation-limit-replenish; format: duration).",
+              "title": "visitor-topic-creation-limit-replenish",
+              "type": "string"
+            },
+            "NTFY_WEB_PUSH_EXPIRY_DURATION": {
+              "default": "60d",
+              "description": "Web Push: Duration after which a subscription is considered stale and will be deleted. This is to prevent stale subscriptions. (NTFY option web-push-expiry-duration; format: duration).",
+              "title": "web-push-expiry-duration",
+              "type": "string"
+            },
+            "NTFY_WEB_PUSH_EXPIRY_WARNING_DURATION": {
+              "default": "55d",
+              "description": "Web Push: Duration after which a warning is sent to subscribers that their subscription will expire soon. This is to prevent stale subscriptions. (NTFY option web-push-expiry-warning-duration; format: duration).",
+              "title": "web-push-expiry-warning-duration",
+              "type": "string"
+            },
+            "NTFY_WEB_ROOT": {
+              "default": "/",
+              "description": "Sets root of the web app (e.g. /, or /app), or disables it entirely (disable) (NTFY option web-root; format: path, e.g. / or /app, or disable).",
+              "title": "web-root",
+              "type": "string"
+            }
+          },
+          "required": [
+            "NTFY_ACCESS_TOKEN"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "NTFY_ACCESS_TOKEN": "tk_unitysvcopstestntfy0000000001"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable"
     }
   }
 }

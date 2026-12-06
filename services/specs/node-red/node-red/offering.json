@@ -111,6 +111,84 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Node-RED's flows, encrypted credentials, settings file and installed nodes in the node-red folder of your home, so they are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=node-red/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same node-red/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 1880,
+          "service": "node-red"
+        }
+      ],
+      "environment": {
+        "node-red": {
+          "ADMIN_PASSWORD": "{{ params.ADMIN_PASSWORD }}",
+          "ADMIN_USERNAME": "{{ params.ADMIN_USERNAME }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It becomes the editor administrator's password only when the settings file is first created: your data lives in your home, so if `node-red/settings.js` already exists (an earlier enrollment, or a later restart) this value is ignored and the existing password still applies. Node-RED stores only a hash of it and has no page for changing it; How to use this service explains how to replace it. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "ADMIN_USERNAME": {
+              "default": "admin",
+              "description": "The editor administrator's user name, written into the settings file when it is first created. If `node-red/settings.js` already exists in your home (an earlier enrollment, or a later restart) this value is ignored and the existing name still applies.",
+              "maxLength": 150,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9@.+_-]+$",
+              "title": "Administrator name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ADMIN_USERNAME",
+            "ADMIN_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "ADMIN_PASSWORD": "local-test-password-only",
+          "ADMIN_USERNAME": "admin"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            ".npm/**"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/node-red",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

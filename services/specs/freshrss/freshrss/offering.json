@@ -134,6 +134,107 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps FreshRSS's configuration, users, databases and extensions in the freshrss folder of your home, so your feeds and articles are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=freshrss/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same freshrss/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 80,
+          "service": "freshrss"
+        }
+      ],
+      "environment": {
+        "freshrss": {
+          "FRESHRSS_INSTALL": "--api-enabled --default-user={{ params.FRESHRSS_ADMIN_USER }} --language=en",
+          "FRESHRSS_USER": "--user={{ params.FRESHRSS_ADMIN_USER }} --password={{ params.FRESHRSS_ADMIN_PASSWORD }} --api-password={{ params.FRESHRSS_API_PASSWORD }} --no-default-feeds"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "FRESHRSS_ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the account's password only when FreshRSS first creates it on an empty data folder; if the account already exists this value is ignored and the existing password still applies. Change the password in FreshRSS's own settings. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "maxLength": 72,
+              "minLength": 12,
+              "pattern": "^[A-Za-z0-9_.+-]+$",
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "FRESHRSS_ADMIN_USER": {
+              "default": "admin",
+              "description": "The administrator's user name, created on the first start. It is used only when FreshRSS first runs on an empty data folder; if the data already exists (an earlier enrollment, or a later restart) this value is ignored and the existing users still apply.",
+              "maxLength": 39,
+              "minLength": 2,
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$",
+              "title": "Administrator name",
+              "type": "string"
+            },
+            "FRESHRSS_API_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "The password feed-reader apps use with the Google Reader compatible or Fever API, separate from the web password. Generated for this enrollment; keep it or enter your own. It applies only when FreshRSS first creates the account; if the account already exists this value is ignored. Change it in FreshRSS's own profile settings. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "maxLength": 72,
+              "minLength": 12,
+              "pattern": "^[A-Za-z0-9_.+-]+$",
+              "title": "API password",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "FRESHRSS_ADMIN_USER",
+            "FRESHRSS_ADMIN_PASSWORD",
+            "FRESHRSS_API_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "FRESHRSS_ADMIN_PASSWORD": "local-test-password-only",
+          "FRESHRSS_ADMIN_USER": "admin",
+          "FRESHRSS_API_PASSWORD": "local-test-api-password-only"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/freshrss/data",
+          "type": "persist"
+        },
+        "extensions": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/freshrss/extensions",
+          "type": "persist"
+        }
+      }
     }
   }
 }

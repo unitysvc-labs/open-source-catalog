@@ -115,6 +115,84 @@
           "uid": 911
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Grocy's database, settings and uploaded files in the grocy folder of your home, so your household data is still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=grocy/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same grocy/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 80,
+          "service": "grocy"
+        }
+      ],
+      "environment": {
+        "grocy": {
+          "GROCY_CURRENCY": "{{ params.GROCY_CURRENCY }}",
+          "GROCY_HTTP_PASSWORD": "{{ params.GROCY_HTTP_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "GROCY_CURRENCY": {
+              "default": "USD",
+              "description": "The three-letter ISO 4217 code of the currency Grocy shows prices in, for example USD, EUR or GBP. Grocy only uses it to format amounts and converts nothing. Changing it restarts the instance and keeps your data.",
+              "pattern": "^[A-Za-z]{3}$",
+              "title": "Currency",
+              "type": "string"
+            },
+            "GROCY_HTTP_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It becomes the password of the administrator, `admin`, only when Grocy first creates its database: your data lives in your home, so if the database already exists (an earlier enrollment, or a later restart) this value is ignored and the existing password still applies. Change the password in Grocy under the user menu > Change password. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "GROCY_HTTP_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "GROCY_CURRENCY": "USD",
+          "GROCY_HTTP_PASSWORD": "local-test-password-only"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm",
+            "*-journal",
+            "viewcache/**"
+          ],
+          "gid": 911,
+          "mode": "rw",
+          "source": "{{ home.path }}/grocy",
+          "type": "persist",
+          "uid": 911
+        }
+      }
     }
   }
 }

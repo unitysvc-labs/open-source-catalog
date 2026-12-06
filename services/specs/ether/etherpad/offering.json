@@ -144,6 +144,118 @@
           "uid": 5001
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Etherpad's database in the etherpad folder of your home, so your pads are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=etherpad/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small-2x size instead of small, for long-term use by several people or larger volumes; it reads and writes the same etherpad/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 9001,
+          "service": "etherpad"
+        }
+      ],
+      "environment": {
+        "etherpad": {
+          "ADMIN_PASSWORD": "{{ params.ADMIN_PASSWORD }}",
+          "ADMIN_SECRET": "{{ params.ADMIN_SECRET }}",
+          "REQUIRE_AUTHENTICATION": "{{ params.REQUIRE_AUTHENTICATION }}",
+          "USER_PASSWORD": "{{ params.USER_PASSWORD }}",
+          "USER_SECRET": "{{ params.USER_SECRET }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "ADMIN_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the password of the Etherpad user `admin`, who opens the admin pages at /admin-auth/. Save it now: the platform keeps it as a secret and does not show it again. Etherpad reads it at every start, so a change you save takes effect when the instance next starts.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "ADMIN_SECRET": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it. Etherpad uses it as the client secret of its built-in single sign-on client for the admin pages, in place of a shipped placeholder it warns about. You never type it. The platform keeps it as a secret: it is not shown again, and it is not part of the enrollment's instance details.",
+              "format": "password",
+              "minLength": 16,
+              "title": "Admin sign-in secret",
+              "type": "string",
+              "writeOnly": true
+            },
+            "REQUIRE_AUTHENTICATION": {
+              "default": "false",
+              "description": "Choose `true` to make Etherpad ask for a user name and password before anyone can open any pad. Then sign in as `user` with the user password below (or as `admin` with the administrator password). With `false`, anyone who knows the address can create and edit pads.",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "title": "Require sign-in to open pads",
+              "type": "string"
+            },
+            "USER_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the password of the Etherpad user `user`, who may open and edit pads but not use the admin pages. It is only asked for when sign-in is required above. Share it with the people who should edit. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "User password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "USER_SECRET": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it. Etherpad uses it as the client secret of its built-in single sign-on client for users, in place of a shipped placeholder it warns about. You never type it. The platform keeps it as a secret: it is not shown again, and it is not part of the enrollment's instance details.",
+              "format": "password",
+              "minLength": 16,
+              "title": "User sign-in secret",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "ADMIN_PASSWORD",
+            "ADMIN_SECRET",
+            "USER_SECRET",
+            "REQUIRE_AUTHENTICATION",
+            "USER_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "ADMIN_PASSWORD": "local-test-password-only",
+          "ADMIN_SECRET": "local-test-admin-secret-only",
+          "REQUIRE_AUTHENTICATION": "false",
+          "USER_PASSWORD": "local-test-user-pass",
+          "USER_SECRET": "local-test-user-secret-only"
+        }
+      },
+      "resources": "small-2x",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "gid": 5001,
+          "mode": "rw",
+          "source": "{{ home.path }}/etherpad",
+          "type": "persist",
+          "uid": 5001
+        }
+      }
     }
   }
 }

@@ -74,6 +74,49 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Audiobookshelf's database and generated metadata in the audiobookshelf folder of your home, so your users, libraries and listening progress are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=audiobookshelf/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same audiobookshelf/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 80,
+          "service": "audiobookshelf"
+        }
+      ],
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "config": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/audiobookshelf/config",
+          "type": "persist"
+        },
+        "metadata": {
+          "mode": "rw",
+          "source": "{{ home.path }}/audiobookshelf/metadata",
+          "type": "persist"
+        }
+      }
     }
   }
 }

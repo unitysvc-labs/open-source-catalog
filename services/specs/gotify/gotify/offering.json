@@ -109,6 +109,83 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Gotify's database and uploaded images in the gotify folder of your home, so your messages, applications and users are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=gotify/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same gotify/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 80,
+          "service": "gotify"
+        }
+      ],
+      "environment": {
+        "gotify": {
+          "GOTIFY_DEFAULTUSER_NAME": "{{ params.GOTIFY_DEFAULTUSER_NAME }}",
+          "GOTIFY_DEFAULTUSER_PASS": "{{ params.GOTIFY_DEFAULTUSER_PASS }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "GOTIFY_DEFAULTUSER_NAME": {
+              "default": "admin",
+              "description": "The administrator's user name, created on the first start. It is used only when Gotify first creates its database: your data lives in your home, so if the database already exists (an earlier enrollment, or a later restart) this value is ignored and the existing users still apply.",
+              "maxLength": 150,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9@.+_-]+$",
+              "title": "Administrator name",
+              "type": "string"
+            },
+            "GOTIFY_DEFAULTUSER_PASS": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the administrator's password only when Gotify first creates its database; if the database already exists this value is ignored and the existing password still applies. Change the password in Gotify's own settings. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Administrator password",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "GOTIFY_DEFAULTUSER_NAME",
+            "GOTIFY_DEFAULTUSER_PASS"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "GOTIFY_DEFAULTUSER_NAME": "admin",
+          "GOTIFY_DEFAULTUSER_PASS": "local-test-password-only"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/gotify",
+          "type": "persist"
+        }
+      }
     }
   }
 }

@@ -132,6 +132,106 @@
           "uid": 10000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps HedgeDoc's database and uploaded images in the hedgedoc folder of your home, so your notes and accounts are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=hedgedoc/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same hedgedoc/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 3000,
+          "service": "hedgedoc"
+        }
+      ],
+      "environment": {
+        "hedgedoc": {
+          "CMD_ALLOW_ANONYMOUS": "{{ params.CMD_ALLOW_ANONYMOUS }}",
+          "CMD_ALLOW_EMAIL_REGISTER": "{{ params.CMD_ALLOW_EMAIL_REGISTER }}",
+          "CMD_SESSION_SECRET": "{{ params.CMD_SESSION_SECRET }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "CMD_ALLOW_ANONYMOUS": {
+              "default": "true",
+              "description": "`true` (default): anyone who reaches the address can open the editor and create notes without an account. `false`: the editor needs a signed-in account. Read when HedgeDoc starts. With `false` and registration closed, nobody can sign in.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "Allow use without signing in",
+              "type": "string"
+            },
+            "CMD_ALLOW_EMAIL_REGISTER": {
+              "default": "true",
+              "description": "`true` (default): anyone who reaches the address can register an account with an email address and password (HedgeDoc 1.x has no administrator and sends no mail). `false`: the registration form is closed, so register your own account first and then close it. Read when HedgeDoc starts.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "Allow anyone to register",
+              "type": "string"
+            },
+            "CMD_SESSION_SECRET": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it. HedgeDoc signs its login cookies with it. You never type it. Changing it signs everyone out. The platform keeps it as a secret: it is not shown again, and it is not part of the enrollment's instance details.",
+              "format": "password",
+              "minLength": 16,
+              "title": "Session secret",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "CMD_SESSION_SECRET",
+            "CMD_ALLOW_ANONYMOUS",
+            "CMD_ALLOW_EMAIL_REGISTER"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "CMD_ALLOW_ANONYMOUS": "true",
+          "CMD_ALLOW_EMAIL_REGISTER": "true",
+          "CMD_SESSION_SECRET": "local-test-session-secret-only"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "db": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 10000,
+          "mode": "rw",
+          "source": "{{ home.path }}/hedgedoc/db",
+          "type": "persist",
+          "uid": 10000
+        },
+        "uploads": {
+          "gid": 10000,
+          "mode": "rw",
+          "source": "{{ home.path }}/hedgedoc/uploads",
+          "type": "persist",
+          "uid": 10000
+        }
+      }
     }
   }
 }

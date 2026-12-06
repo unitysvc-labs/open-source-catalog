@@ -108,6 +108,82 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps SilverBullet's configuration, pages and attachments in the silverbullet folder of your home, so your notes and accounts are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=silverbullet/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same silverbullet/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 3000,
+          "service": "silverbullet"
+        }
+      ],
+      "environment": {
+        "silverbullet": {
+          "SB_USER": "{{ params.SB_USERNAME }}:{{ params.SB_PASSWORD }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "SB_PASSWORD": {
+              "default": "{{ token_urlsafe(24) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. It is the password for the one-time upgrade page of a new instance, and it becomes the administrator's password when you complete that upgrade. After that this value is ignored: change the password in SilverBullet's Dashboard. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 12,
+              "title": "Sign-in password",
+              "type": "string",
+              "writeOnly": true
+            },
+            "SB_USERNAME": {
+              "default": "admin",
+              "description": "The administrator's user name. Like the password, it is used only for the first upgrade of an empty instance: if your data already exists (an earlier enrollment, or a restart) this value is ignored and the existing accounts still apply. It cannot contain a colon.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9@._+-]+$",
+              "title": "Sign-in name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "SB_USERNAME",
+            "SB_PASSWORD"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "SB_PASSWORD": "local-test-password-only",
+          "SB_USERNAME": "admin"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/silverbullet",
+          "type": "persist"
+        }
+      }
     }
   }
 }

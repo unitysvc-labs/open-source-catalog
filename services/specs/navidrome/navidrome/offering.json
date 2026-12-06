@@ -118,6 +118,91 @@
           "uid": 1000
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Reads your music from navidrome/music in your home and keeps Navidrome's database (users, playlists, play counts) in navidrome/data, so they are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=navidrome/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same navidrome/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 4533,
+          "service": "navidrome"
+        }
+      ],
+      "environment": {
+        "navidrome": {
+          "ND_ENABLEEXTERNALSERVICES": "{{ params.ND_ENABLEEXTERNALSERVICES }}",
+          "ND_SESSIONTIMEOUT": "{{ params.ND_SESSIONTIMEOUT }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "ND_ENABLEEXTERNALSERVICES": {
+              "default": "true",
+              "description": "Navidrome's default is true: it asks Deezer (and Last.fm or ListenBrainz, if you configure them) for artist pictures and biographies, which tells them the artist names in your library, and it loads a random login background image. Set to false to switch off all of these external lookups.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "title": "Allow external lookups",
+              "type": "string"
+            },
+            "ND_SESSIONTIMEOUT": {
+              "default": "48h",
+              "description": "How long an idle web session stays signed in, for example 24h, 48h or 168h (one week). Navidrome's default is 48h.",
+              "pattern": "^[0-9]+(h|m)$",
+              "title": "Idle session timeout",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ND_ENABLEEXTERNALSERVICES",
+            "ND_SESSIONTIMEOUT"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "ND_ENABLEEXTERNALSERVICES": "false",
+          "ND_SESSIONTIMEOUT": "48h"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 1000,
+          "mode": "rw",
+          "source": "{{ home.path }}/navidrome/data",
+          "type": "persist",
+          "uid": 1000
+        },
+        "music": {
+          "gid": 1000,
+          "mode": "ro",
+          "source": "{{ home.path }}/navidrome/music",
+          "type": "persist",
+          "uid": 1000
+        }
+      }
     }
   }
 }

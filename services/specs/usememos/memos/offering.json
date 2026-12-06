@@ -71,6 +71,46 @@
           "uid": 10001
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Memos's database and attachments in the memos folder of your home, so your notes and users are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=memos/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same memos/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 5230,
+          "service": "memos"
+        }
+      ],
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 10001,
+          "mode": "rw",
+          "source": "{{ home.path }}/memos",
+          "type": "persist",
+          "uid": 10001
+        }
+      }
     }
   }
 }

@@ -99,6 +99,71 @@
           "type": "persist"
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Shiori's database and archived pages in the shiori folder of your home, so your bookmarks are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=shiori/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same shiori/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 8080,
+          "service": "shiori"
+        }
+      ],
+      "environment": {
+        "shiori": {
+          "SHIORI_HTTP_SECRET_KEY": "{{ params.SHIORI_HTTP_SECRET_KEY }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "SHIORI_HTTP_SECRET_KEY": {
+              "default": "{{ token_urlsafe(32) }}",
+              "description": "Generated for this enrollment. Shiori signs its sign-in tokens with it and reads it at every start. Keep it; there is no need to enter your own, and it is not a password you sign in with. If you replace it later, or enroll again with a newly generated one, everyone signed in has to sign in again; your bookmarks and accounts are not affected. The platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 32,
+              "title": "Session secret key",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "SHIORI_HTTP_SECRET_KEY"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "SHIORI_HTTP_SECRET_KEY": "local-test-secret-key-only-0123456789"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "data": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "mode": "rw",
+          "source": "{{ home.path }}/shiori",
+          "type": "persist"
+        }
+      }
     }
   }
 }

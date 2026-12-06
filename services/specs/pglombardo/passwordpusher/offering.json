@@ -74,6 +74,48 @@
       },
       "resources": "small",
       "type": "enrollable"
+    },
+    "pro": {
+      "access_method": "container",
+      "description": "The same private instance with the instance on the small-2x size instead of small, for long-term use by several people or larger volumes; it keeps no data between runs, so switching from base loses nothing.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 5100,
+          "service": "pwpush"
+        }
+      ],
+      "environment": {
+        "pwpush": {
+          "SECRET_KEY_BASE": "{{ params.SECRET_KEY_BASE }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "SECRET_KEY_BASE": {
+              "default": "{{ token_urlsafe(48) }}",
+              "description": "Generated for this enrollment; keep it or enter your own. Password Pusher uses it to sign its cookies, and the instance derives the key that encrypts stored pushes from it, instead of Password Pusher's built-in key that every installation shares. You never type it. Changing it restarts the instance, and pushes already stored cannot be read afterwards. Save it now: the platform keeps it as a secret and does not show it again.",
+              "format": "password",
+              "minLength": 32,
+              "title": "Instance secret",
+              "type": "string",
+              "writeOnly": true
+            }
+          },
+          "required": [
+            "SECRET_KEY_BASE"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "SECRET_KEY_BASE": "local-test-secret-key-base-only-0123456789"
+        }
+      },
+      "resources": "small-2x",
+      "type": "enrollable"
     }
   }
 }

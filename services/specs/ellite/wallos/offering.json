@@ -103,6 +103,78 @@
           "uid": 82
         }
       }
+    },
+    "pro": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Keeps Wallos's database and uploaded logos in the wallos folder of your home, so your subscriptions and account are still there when you stop, remove or re-enroll the instance.",
+          "object": "service:home",
+          "options": "path=wallos/",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "description": "The same private instance with the instance on the small size instead of nano, for long-term use by several people or larger volumes; it reads and writes the same wallos/ folder of your home as base, so your data carries over when you remove one instance and enroll in the other.",
+      "entries": [
+        {
+          "auth": "app",
+          "name": "web",
+          "path": "/",
+          "port": 80,
+          "service": "wallos"
+        }
+      ],
+      "environment": {
+        "wallos": {
+          "TZ": "{{ params.TZ }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "TZ": {
+              "default": "UTC",
+              "description": "The time zone Wallos uses for payment dates and reminders, as an IANA name such as Europe/Lisbon or America/Toronto. Changing it restarts the instance.",
+              "minLength": 1,
+              "title": "Time zone",
+              "type": "string"
+            }
+          },
+          "required": [
+            "TZ"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "TZ": "UTC"
+        }
+      },
+      "resources": "small",
+      "type": "enrollable",
+      "volumes": {
+        "db": {
+          "exclude": [
+            "*-wal",
+            "*-shm"
+          ],
+          "gid": 82,
+          "mode": "rw",
+          "source": "{{ home.path }}/wallos/db",
+          "type": "persist",
+          "uid": 82
+        },
+        "logos": {
+          "gid": 82,
+          "mode": "rw",
+          "source": "{{ home.path }}/wallos/logos",
+          "type": "persist",
+          "uid": 82
+        }
+      }
     }
   }
 }
