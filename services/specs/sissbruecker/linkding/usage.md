@@ -6,7 +6,7 @@ Your bookmarks are kept in the `linkding` folder of your **home**, not in the en
 
 ## Set up
 
-1. Enroll in **base**. The enrollment asks for access to the `linkding/` folder of your home (`service:home`, read and write). Approve it, or the instance does not start. You can run one linkding instance at a time.
+1. Choose a size and enroll: **base** (`nano`) for personal use, or **pro** (`small`) for long-term use by several people or a large collection. The enrollment asks for access to the `linkding/` folder of your home (`service:home`, read and write). Approve it, or the instance does not start. You can run one linkding instance at a time; to change size, remove the instance and enroll in the other channel, and your data is loaded again from your home.
 2. The form shows an **Administrator name** (default `admin`) and a generated **Administrator password**. They create the administrator account the **first time** linkding runs on your data. If the account already exists, because you enrolled before or restarted, the parameters are ignored and the existing password still applies; change it in linkding's own settings. Save the password now: the platform keeps it as a secret and does not show it again. They are application credentials, not your UnitySVC API key.
 3. Wait for the instance to become ready. Its address is `https://<enrollment-code>.<apps-domain>` (HTTPS, port 443); the instance details show it. **A new enrollment has a new address.**
 4. Replace **Trusted origins (instance address)** with that address, for example `https://abc123.example.app`, and save. It starts as the placeholder `https://instance.invalid`, which trusts nothing (the platform needs a value there). linkding refuses a sign-in or any form post from an address it does not trust, and behind the platform's HTTPS front end it does not know its own. Saving restarts the instance; your data stays. Do this again after every new enrollment.
@@ -45,4 +45,4 @@ linkding's data folder is persistent: the database, the generated secret key (it
 
 ## Cost and size
 
-The instance runs on the `nano` size (half a core, 512 MiB, 1 GiB of temporary disk) and you pay the platform's cost for it for as long as it runs, including idle time. Labs adds no markup and receives no seller payout. The data in your home is not billed while that feature is in preview.
+The **base** channel runs on the `nano` size (half a core, 512 MiB, 1 GiB of temporary disk) and **pro** on `small` (one core, 2 GiB, 5 GiB of temporary disk). You pay the selected channel's platform cost for as long as it runs, including idle time. Labs adds no markup and receives no seller payout. The data in your home is not billed while that feature is in preview.

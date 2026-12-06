@@ -30,6 +30,16 @@ Community recipes are welcome alongside author submissions. We mark them as unof
 
 The application handles its own authentication. Stopping or replacing an instance loses its temporary storage; check the service's guide for what this means for messages, logins and other data.
 
+### Channels: `base`, `pro` and `demo`
+
+A service can offer several channels, one per compute size. Pick the one that fits:
+
+- **`base`** is the smallest size that runs the software comfortably, for personal use or a small group. Start here: if it is enough, you never need more.
+- **`pro`** is a larger size for long-term use, several users or larger volumes. It costs more per hour, so it suits software you leave running.
+- **`demo`** is reserved for a channel that keeps no data, so trying it can neither affect your existing data nor leave storage to pay for.
+
+Both `base` and `pro` use the same recipe and the same persisted data folder. To change size, remove the instance and enroll in the other channel; your data is loaded again. The catalog shows a service with several channels as a price range, for example `$3.00 - $13.00 per month`, and each channel shows its own price.
+
 ### What it costs
 
 You pay for runtime at the selected channel's [published compute rate](https://unitysvc.com/docs/sizes), with no Labs markup or seller payout. These recipes have no software subscription fee or extra Labs service charge. Rates depend on the size and can change.

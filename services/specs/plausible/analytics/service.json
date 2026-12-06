@@ -1,3 +1,14 @@
 {
-  "service_id": "1bc1fd0a-6388-4fb5-b8f7-011193bae75e"
+  "display_name": "Plausible Community Web Analytics",
+  "instance_spec_warnings": [
+    "upstream_access_config.base: services.app.volumes[0]: volume 'data' at /var/lib/plausible is persisted: its files are restored before the service starts and copied back while it runs and when it stops, so they outlive the instance. Nothing is deleted from storage; empty files, symlinks and files over 1 GiB are not stored; a crash can lose the last 30 seconds of writes",
+    "upstream_access_config.base: services.db.volumes[0]: volume 'dbdata' at /var/lib/postgresql/data becomes scratch space (an emptyDir the instance gets at that path, counted in ephemeral-storage): its data survives a container restart but not a replacement of the instance",
+    "upstream_access_config.base: services.db.volumes[1]: volume 'dbbackup' at /backup is persisted: its files are restored before the service starts and copied back while it runs and when it stops, so they outlive the instance. Nothing is deleted from storage; empty files, symlinks and files over 1 GiB are not stored; a crash can lose the last 30 seconds of writes",
+    "upstream_access_config.base: services.events.volumes[0]: volume 'eventsdata' at /var/lib/clickhouse becomes scratch space (an emptyDir the instance gets at that path, counted in ephemeral-storage): its data survives a container restart but not a replacement of the instance",
+    "upstream_access_config.base: services.events.volumes[1]: volume 'eventsbackup' at /backup is persisted: its files are restored before the service starts and copied back while it runs and when it stops, so they outlive the instance. Nothing is deleted from storage; empty files, symlinks and files over 1 GiB are not stored; a crash can lose the last 30 seconds of writes"
+  ],
+  "name": "plausible/analytics",
+  "service_id": "1bc1fd0a-6388-4fb5-b8f7-011193bae75e",
+  "status": "unchanged",
+  "time_created": "2026-11-28T16:16:42.104819Z"
 }
