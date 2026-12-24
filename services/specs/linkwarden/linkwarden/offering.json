@@ -15,6 +15,7 @@
       "Your data is kept in the enrollment's storage, across stops and restarts"
     ],
     "links": {
+      "app_url": "https://linkwarden.unitysvc.app",
       "documentation": "https://docs.linkwarden.app",
       "homepage": "https://linkwarden.app",
       "source_code": "https://github.com/linkwarden/linkwarden"

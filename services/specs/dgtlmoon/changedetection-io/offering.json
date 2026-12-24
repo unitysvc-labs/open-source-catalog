@@ -13,6 +13,7 @@
       "Your watches and snapshots are kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://changedetection.unitysvc.app",
       "documentation": "https://github.com/dgtlmoon/changedetection.io/wiki",
       "homepage": "https://changedetection.io",
       "source_code": "https://github.com/dgtlmoon/changedetection.io"

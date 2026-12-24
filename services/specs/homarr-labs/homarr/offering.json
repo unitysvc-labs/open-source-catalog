@@ -12,6 +12,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://homarr.unitysvc.app",
       "documentation": "https://homarr.dev/docs/getting-started/installation/docker",
       "homepage": "https://homarr.dev",
       "source_code": "https://github.com/homarr-labs/homarr"

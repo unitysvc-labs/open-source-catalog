@@ -6,6 +6,7 @@
   "description": "Nextcloud provides browser file management, WebDAV and desktop/mobile synchronization. This recipe uses the official Apache image and SQLite for a modest personal installation. It automatically creates the first administrator from enrollment parameters. Files, configuration and custom applications live in the nextcloud folder of your home. The pinned image supplies the core application code on each start; no separate office, video-conferencing or mail server is included.\n\nEnroll in base, save the administrator password and approve home access. Once ready, open the HTTPS instance address, sign in and upload a small file. Set Trusted hostnames to the assigned hostname after startup. Existing data retains its passwords. The small-2x size gives the first-install copy and migrations time to complete. See How to use this service for storage and SQLite limitations.\n\nCustomers pay the channel's platform compute base cost while the instance runs, including idle time. Labs adds no markup and receives no seller payout. This community recipe is unofficial; inclusion does not imply author endorsement or promised support.",
   "details": {
     "links": {
+      "app_url": "https://nextcloud.unitysvc.app",
       "documentation": "https://github.com/nextcloud/server#readme",
       "homepage": "https://nextcloud.com",
       "source_code": "https://github.com/nextcloud/server"

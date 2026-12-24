@@ -13,6 +13,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://gotify.unitysvc.app",
       "documentation": "https://gotify.net/docs/",
       "homepage": "https://gotify.net",
       "source_code": "https://github.com/gotify/server"

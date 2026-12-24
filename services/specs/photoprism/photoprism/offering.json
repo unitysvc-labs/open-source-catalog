@@ -6,6 +6,7 @@
   "description": "PhotoPrism organizes photos and videos in a browser, with albums, metadata search and uploads. This recipe uses the upstream community image with SQLite and password authentication. Originals and application storage are persisted in the photoprism folder of your home. TensorFlow classification is disabled to keep resource use predictable; this recipe does not supply paid features, external models, a GPU or a separate database service.\n\nEnroll in base, approve home access and save the generated administrator password. Open the instance address and sign in, then upload a small photo and create an album. Update Public address to the assigned HTTPS URL before sharing links. The initial password is only for a fresh account. See How to use this service for processing and storage limits.\n\nCustomers pay the channel's platform compute base cost while the instance runs, including idle time. Labs adds no markup and receives no seller payout. This community recipe is unofficial; inclusion does not imply author endorsement or promised support.",
   "details": {
     "links": {
+      "app_url": "https://photoprism.unitysvc.app",
       "documentation": "https://github.com/photoprism/photoprism#readme",
       "homepage": "https://www.photoprism.app",
       "source_code": "https://github.com/photoprism/photoprism"

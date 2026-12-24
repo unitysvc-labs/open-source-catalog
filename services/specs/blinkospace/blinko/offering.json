@@ -13,6 +13,7 @@
       "Your data is kept across stops and restarts"
     ],
     "links": {
+      "app_url": "https://blinko.unitysvc.app",
       "documentation": "https://docs.blinko.space/en/introduction",
       "homepage": "https://blinko.space",
       "source_code": "https://github.com/blinkospace/blinko"

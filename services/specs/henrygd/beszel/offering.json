@@ -15,6 +15,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://beszel.unitysvc.app",
       "documentation": "https://beszel.dev/guide/what-is-beszel",
       "homepage": "https://beszel.dev",
       "source_code": "https://github.com/henrygd/beszel"

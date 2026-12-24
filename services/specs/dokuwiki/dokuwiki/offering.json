@@ -14,6 +14,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://dokuwiki.unitysvc.app",
       "documentation": "https://github.com/dokuwiki/docker#readme",
       "homepage": "https://github.com/dokuwiki/dokuwiki",
       "source_code": "https://github.com/dokuwiki/dokuwiki"

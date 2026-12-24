@@ -15,6 +15,7 @@
       "Your documents and database are kept in the enrollment's storage, across stops and restarts"
     ],
     "links": {
+      "app_url": "https://paperless-ngx.unitysvc.app",
       "documentation": "https://docs.paperless-ngx.com/",
       "homepage": "https://docs.paperless-ngx.com/",
       "source_code": "https://github.com/paperless-ngx/paperless-ngx"

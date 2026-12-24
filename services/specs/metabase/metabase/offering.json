@@ -15,6 +15,7 @@
       "Your Metabase data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://metabase.unitysvc.app",
       "documentation": "https://www.metabase.com/docs/latest/",
       "homepage": "https://www.metabase.com",
       "source_code": "https://github.com/metabase/metabase"

@@ -13,6 +13,7 @@
       "No settings, no sign-in and no data kept on the server"
     ],
     "links": {
+      "app_url": "https://cyberchef.unitysvc.app",
       "documentation": "https://github.com/gchq/CyberChef/wiki",
       "homepage": "https://gchq.github.io/CyberChef/",
       "source_code": "https://github.com/gchq/CyberChef"

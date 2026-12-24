@@ -12,6 +12,7 @@
       "Your project folder is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://code-server.unitysvc.app",
       "documentation": "https://coder.com/docs/code-server",
       "homepage": "https://coder.com/docs/code-server",
       "source_code": "https://github.com/coder/code-server"

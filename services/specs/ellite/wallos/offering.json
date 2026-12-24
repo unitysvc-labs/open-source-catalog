@@ -12,6 +12,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://wallos.unitysvc.app",
       "documentation": "https://github.com/ellite/Wallos",
       "homepage": "https://wallosapp.com",
       "source_code": "https://github.com/ellite/Wallos"

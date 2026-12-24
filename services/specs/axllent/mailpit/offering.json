@@ -15,6 +15,7 @@
       "No SMTP from outside the instance; captured mail is never sent on"
     ],
     "links": {
+      "app_url": "https://mailpit.unitysvc.app",
       "documentation": "https://mailpit.axllent.org/docs/",
       "homepage": "https://mailpit.axllent.org",
       "source_code": "https://github.com/axllent/mailpit"

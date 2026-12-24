@@ -14,6 +14,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://homebox.unitysvc.app",
       "documentation": "https://homebox.software/en/",
       "homepage": "https://homebox.software",
       "source_code": "https://github.com/sysadminsmedia/homebox"

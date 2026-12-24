@@ -6,6 +6,7 @@
   "description": "Immich stores photos and videos, organizes albums and supports its web and mobile clients. This recipe runs the official server with its supported PostgreSQL vector-extension image and Valkey. Media lives in the immich folder of your home and the database is persisted as a dump. The separate machine-learning service is omitted and disabled in application configuration, so face recognition and semantic search are not supplied. CPU-only image/video processing is supported within the selected size limits.\n\nEnroll in base, preserve the database password and approve home access. Open the instance address immediately and register the first administrator before sharing the address, then upload a small photo and create an album. Existing data retains its users. Large videos, processing queues and imports can exceed resources; see How to use this service for backup and stop/restore limits.\n\nCustomers pay the channel's platform compute base cost while the instance runs, including idle time. Labs adds no markup and receives no seller payout. This community recipe is unofficial; inclusion does not imply author endorsement or promised support.",
   "details": {
     "links": {
+      "app_url": "https://immich.unitysvc.app",
       "documentation": "https://github.com/immich-app/immich#readme",
       "homepage": "https://immich.app",
       "source_code": "https://github.com/immich-app/immich"

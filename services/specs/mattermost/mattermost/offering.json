@@ -15,6 +15,7 @@
       "Your data is kept in the enrollment's storage, across stops and restarts"
     ],
     "links": {
+      "app_url": "https://mattermost.unitysvc.app",
       "documentation": "https://docs.mattermost.com",
       "homepage": "https://mattermost.com",
       "source_code": "https://github.com/mattermost/mattermost"

@@ -13,6 +13,7 @@
       "Default editor language setting"
     ],
     "links": {
+      "app_url": "https://drawio.unitysvc.app",
       "documentation": "https://www.drawio.com/doc/faq/configure-diagram-editor",
       "homepage": "https://www.drawio.com",
       "source_code": "https://github.com/jgraph/drawio"

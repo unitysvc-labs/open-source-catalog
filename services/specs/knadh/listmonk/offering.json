@@ -15,6 +15,7 @@
       "Your data is kept in the enrollment's storage, across stops and restarts"
     ],
     "links": {
+      "app_url": "https://listmonk.unitysvc.app",
       "documentation": "https://listmonk.app/docs/",
       "homepage": "https://listmonk.app",
       "source_code": "https://github.com/knadh/listmonk"

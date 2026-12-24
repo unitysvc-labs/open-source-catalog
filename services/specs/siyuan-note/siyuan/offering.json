@@ -14,6 +14,7 @@
       "Your workspace is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://siyuan.unitysvc.app",
       "documentation": "https://github.com/siyuan-note/siyuan/blob/master/README.md",
       "homepage": "https://b3log.org/siyuan",
       "source_code": "https://github.com/siyuan-note/siyuan"

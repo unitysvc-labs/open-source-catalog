@@ -12,6 +12,7 @@
       "Database and metadata kept in your home, across stops, restarts and re-enrollment; media files are temporary"
     ],
     "links": {
+      "app_url": "https://audiobookshelf.unitysvc.app",
       "documentation": "https://www.audiobookshelf.org/docs",
       "homepage": "https://www.audiobookshelf.org",
       "source_code": "https://github.com/advplyr/audiobookshelf"

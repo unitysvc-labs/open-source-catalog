@@ -13,6 +13,7 @@
       "One container, no database, nothing stored between runs"
     ],
     "links": {
+      "app_url": "https://searxng.unitysvc.app",
       "documentation": "https://docs.searxng.org",
       "homepage": "https://searxng.org",
       "source_code": "https://github.com/searxng/searxng"

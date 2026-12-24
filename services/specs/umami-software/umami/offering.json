@@ -15,6 +15,7 @@
       "The database is backed up to the enrollment's storage, across stops and restarts"
     ],
     "links": {
+      "app_url": "https://umami.unitysvc.app",
       "documentation": "https://umami.is/docs",
       "homepage": "https://umami.is",
       "source_code": "https://github.com/umami-software/umami"
