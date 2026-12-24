@@ -6,6 +6,7 @@
   "description": "Lychee is a photo-management application for uploading, organizing and selectively sharing images and albums. This recipe uses the upstream image, SQLite and the standard open-source edition. A startup wrapper creates the first administrator with the application command before the service is reachable. Photo metadata and uploaded media are kept in the lychee folder of your home. Extra services such as face recognition and paid supporter features are not included.\n\nEnroll in base, save the application key and initial administrator password, then sign in to the gallery and create an album. New albums remain private unless you choose to publish or share them. Keep the encryption key for later enrollments; restored databases keep their users and passwords. See How to use this service for photo-size, persistence and email limits.\n\nCustomers pay the channel's platform compute base cost while the instance runs, including idle time. Labs adds no markup and receives no seller payout. This community recipe is unofficial; inclusion does not imply author endorsement or promised support.",
   "details": {
     "links": {
+      "app_url": "https://lychee.unitysvc.app",
       "documentation": "https://github.com/LycheeOrg/Lychee#readme",
       "homepage": "https://lycheeorg.dev",
       "source_code": "https://github.com/LycheeOrg/Lychee"

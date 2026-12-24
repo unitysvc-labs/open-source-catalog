@@ -14,6 +14,7 @@
       "Your configuration is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://dashy.unitysvc.app",
       "documentation": "https://dashy.to/docs",
       "homepage": "https://dashy.to",
       "source_code": "https://github.com/Lissy93/dashy"

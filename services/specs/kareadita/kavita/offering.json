@@ -15,6 +15,7 @@
       "Your library and database are kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://kavita.unitysvc.app",
       "documentation": "https://wiki.kavitareader.com",
       "homepage": "https://www.kavitareader.com",
       "source_code": "https://github.com/Kareadita/Kavita"

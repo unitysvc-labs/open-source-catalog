@@ -12,6 +12,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://memos.unitysvc.app",
       "documentation": "https://usememos.com/docs",
       "homepage": "https://usememos.com",
       "source_code": "https://github.com/usememos/memos"

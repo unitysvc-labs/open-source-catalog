@@ -13,6 +13,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://vikunja.unitysvc.app",
       "documentation": "https://vikunja.io/docs/",
       "homepage": "https://vikunja.io",
       "source_code": "https://github.com/go-vikunja/vikunja"

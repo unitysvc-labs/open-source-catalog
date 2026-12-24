@@ -6,6 +6,7 @@
   "description": "Grist combines a spreadsheet with a relational database: link tables, define Python formulas, and arrange grids, cards and charts over the same records. This recipe uses the open-source grist-oss image and its Pyodide formula sandbox. Documents, the home database and sessions are kept in the grist folder of your home. It is configured for one installation administrator, with Grist kept behind its boot-key setup gate rather than an anonymous default identity.\n\nEnroll in base, save the generated boot key and session signing secret, then open /boot at the instance address. Enter the key and an administrator email. Keep Quick setup out of service; do not enable anonymous/default-identity access. Use the administrator session to create and edit documents. Multi-user identity-provider setup is outside this recipe. See How to use this service for the exact sign-in steps and storage limits.\n\nCustomers pay the channel's platform compute base cost while the instance runs, including idle time. Labs adds no markup and receives no seller payout. This community recipe is unofficial; inclusion does not imply author endorsement or promised support.",
   "details": {
     "links": {
+      "app_url": "https://grist.unitysvc.app",
       "documentation": "https://github.com/gristlabs/grist-core#readme",
       "homepage": "https://www.getgrist.com",
       "source_code": "https://github.com/gristlabs/grist-core"

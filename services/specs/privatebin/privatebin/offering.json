@@ -13,6 +13,7 @@
       "Your pastes are kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://privatebin.unitysvc.app",
       "documentation": "https://github.com/PrivateBin/PrivateBin/wiki",
       "homepage": "https://privatebin.info",
       "source_code": "https://github.com/PrivateBin/PrivateBin"

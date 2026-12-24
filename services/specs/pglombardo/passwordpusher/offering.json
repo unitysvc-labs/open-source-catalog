@@ -13,6 +13,7 @@
       "Nothing is kept after the instance stops"
     ],
     "links": {
+      "app_url": "https://passwordpusher.unitysvc.app",
       "documentation": "https://docs.pwpush.com/",
       "homepage": "https://pwpush.com",
       "source_code": "https://github.com/pglombardo/PasswordPusher"

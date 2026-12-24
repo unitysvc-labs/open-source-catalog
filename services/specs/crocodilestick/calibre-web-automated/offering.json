@@ -13,6 +13,7 @@
       "Your library and settings are kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://calibre-web-automated.unitysvc.app",
       "documentation": "https://github.com/crocodilestick/Calibre-Web-Automated/wiki",
       "homepage": "https://github.com/crocodilestick/Calibre-Web-Automated",
       "source_code": "https://github.com/crocodilestick/Calibre-Web-Automated"

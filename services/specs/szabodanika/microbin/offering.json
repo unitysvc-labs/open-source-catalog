@@ -17,6 +17,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://microbin.unitysvc.app",
       "documentation": "https://microbin.eu/docs/intro",
       "homepage": "https://microbin.eu",
       "source_code": "https://github.com/szabodanika/microbin"

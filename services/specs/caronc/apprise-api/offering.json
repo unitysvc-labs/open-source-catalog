@@ -6,6 +6,7 @@
   "description": "Apprise API wraps the Apprise notification library in an HTTP API and browser interface. Send to provider URLs in a request, or save a named configuration and notify its tagged destinations later. This recipe requires Apprise HTTP Basic authentication and uses simple stateful configuration filenames, with two workers. Saved configurations and their access controls are kept in the apprise-api folder of your home. Customers supply credentials for their own notification destinations; the catalog supplies no downstream provider account.\n\nEnroll in base, keep or change the generated administrator password, then sign in at the instance address with that name and password. Start with the /status endpoint or create a saved Config ID in the browser. The same credentials authenticate API calls. Configuration-specific logins and public tagged destinations are upstream options; keep configurations private unless intentional. See How to use this service for request examples and deletion limits.\n\nCustomers pay the channel's platform compute base cost while the instance runs, including idle time. Labs adds no markup and receives no seller payout. This community recipe is unofficial; inclusion does not imply author endorsement or promised support.",
   "details": {
     "links": {
+      "app_url": "https://apprise.unitysvc.app",
       "documentation": "https://github.com/caronc/apprise-api#readme",
       "homepage": "https://github.com/caronc/apprise-api",
       "source_code": "https://github.com/caronc/apprise-api"

@@ -13,6 +13,7 @@
       "No settings, no sign-in and no data kept on the server"
     ],
     "links": {
+      "app_url": "https://excalidraw.unitysvc.app",
       "documentation": "https://docs.excalidraw.com",
       "homepage": "https://excalidraw.com",
       "source_code": "https://github.com/excalidraw/excalidraw"

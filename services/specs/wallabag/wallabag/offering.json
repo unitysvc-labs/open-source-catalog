@@ -15,6 +15,7 @@
       "Your data is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://wallabag.unitysvc.app",
       "documentation": "https://doc.wallabag.org/",
       "homepage": "https://wallabag.org",
       "source_code": "https://github.com/wallabag/wallabag"

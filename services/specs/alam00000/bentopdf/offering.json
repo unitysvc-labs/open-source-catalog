@@ -13,6 +13,7 @@
       "No settings, no sign-in and no data kept on the server"
     ],
     "links": {
+      "app_url": "https://bentopdf.unitysvc.app",
       "documentation": "https://github.com/alam00000/bentopdf#readme",
       "homepage": "https://bentopdf.com",
       "source_code": "https://github.com/alam00000/bentopdf"

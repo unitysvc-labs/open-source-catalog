@@ -6,6 +6,7 @@
   "description": "Kutt creates short URLs, optional custom aliases and password-protected links, and records visit statistics. Anonymous shortening and public registration are disabled. A startup wrapper uses Kutt's own create-admin API on an internal port before opening the public service, so the first administrator is set from enrollment parameters. Users, links and statistics are kept in SQLite in the kutt folder of your home. Redirects are public by design; link administration requires application authentication.\n\nEnroll in base and save the initial administrator password and token signing secret. Once UnitySVC assigns the instance address, set Public host name to that hostname, without https://, and save the enrollment before creating short links. Sign in with the administrator email and create a test link. Restored databases keep their users and passwords. See How to use this service for address changes and storage limitations.\n\nCustomers pay the channel's platform compute base cost while the instance runs, including idle time. Labs adds no markup and receives no seller payout. This community recipe is unofficial; inclusion does not imply author endorsement or promised support.",
   "details": {
     "links": {
+      "app_url": "https://kutt.unitysvc.app",
       "documentation": "https://github.com/thedevs-network/kutt#readme",
       "homepage": "https://kutt.to",
       "source_code": "https://github.com/thedevs-network/kutt"

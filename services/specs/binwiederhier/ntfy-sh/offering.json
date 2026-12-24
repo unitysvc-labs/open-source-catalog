@@ -15,6 +15,7 @@
       "A private instance for each enrollment, protected by your access token"
     ],
     "links": {
+      "app_url": "https://ntfy.unitysvc.app",
       "homepage": "https://ntfy.sh",
       "source_code": "https://github.com/binwiederhier/ntfy"
     },

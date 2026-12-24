@@ -14,6 +14,7 @@
       "Diagrams are saved in your own browser; nothing is stored on the server"
     ],
     "links": {
+      "app_url": "https://drawdb.unitysvc.app",
       "documentation": "https://drawdb.app/docs",
       "homepage": "https://drawdb.app",
       "source_code": "https://github.com/drawdb-io/drawdb"

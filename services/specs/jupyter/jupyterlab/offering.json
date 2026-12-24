@@ -12,6 +12,7 @@
       "Your work folder is kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://jupyterlab.unitysvc.app",
       "documentation": "https://jupyterlab.readthedocs.io/en/stable/",
       "homepage": "https://jupyter.org",
       "source_code": "https://github.com/jupyterlab/jupyterlab"

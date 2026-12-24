@@ -13,6 +13,7 @@
       "Upload limit of 500 MB per file on this service"
     ],
     "links": {
+      "app_url": "https://gokapi.unitysvc.app",
       "documentation": "https://gokapi.readthedocs.io/en/latest/",
       "homepage": "https://github.com/Forceu/Gokapi",
       "source_code": "https://github.com/Forceu/Gokapi"

@@ -15,6 +15,7 @@
       "Your library and databases are kept in your home, across stops, restarts and re-enrollment"
     ],
     "links": {
+      "app_url": "https://komga.unitysvc.app",
       "documentation": "https://komga.org/docs/introduction",
       "homepage": "https://komga.org",
       "source_code": "https://github.com/gotson/komga"

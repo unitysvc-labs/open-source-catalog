@@ -15,6 +15,7 @@
       "Deleted items come back after a stop and start until removed from your home"
     ],
     "links": {
+      "app_url": "https://radicale.unitysvc.app",
       "documentation": "https://radicale.org/v3.html",
       "homepage": "https://radicale.org",
       "source_code": "https://github.com/Kozea/Radicale"

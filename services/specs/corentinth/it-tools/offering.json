@@ -11,6 +11,7 @@
       "No settings, no sign-in and no data kept on the server"
     ],
     "links": {
+      "app_url": "https://it-tools.unitysvc.app",
       "documentation": "https://github.com/CorentinTh/it-tools#readme",
       "homepage": "https://it-tools.tech",
       "source_code": "https://github.com/CorentinTh/it-tools"

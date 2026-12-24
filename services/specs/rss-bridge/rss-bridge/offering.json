@@ -13,6 +13,7 @@
       "Nothing to keep: a disposable cache only"
     ],
     "links": {
+      "app_url": "https://rss-bridge.unitysvc.app",
       "documentation": "https://rss-bridge.github.io/rss-bridge/",
       "homepage": "https://rss-bridge.org",
       "source_code": "https://github.com/RSS-Bridge/rss-bridge"

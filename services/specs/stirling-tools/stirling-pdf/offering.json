@@ -12,6 +12,7 @@
       "Anonymous usage statistics switched off"
     ],
     "links": {
+      "app_url": "https://stirling-pdf.unitysvc.app",
       "documentation": "https://docs.stirlingpdf.com",
       "homepage": "https://www.stirlingpdf.com",
       "source_code": "https://github.com/Stirling-Tools/Stirling-PDF"

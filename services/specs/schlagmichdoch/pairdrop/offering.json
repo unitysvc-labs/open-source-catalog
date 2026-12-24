@@ -6,6 +6,7 @@
   "description": "PairDrop introduces browsers over a WebSocket connection so they can exchange files or text, normally directly over WebRTC. This recipe enables the upstream WebSocket fallback for browsers without WebRTC. It stores no server-side file library and has no user accounts. Anyone who knows the instance address can join; accept transfers only from devices you recognize. A shared reverse proxy can make unrelated devices appear to share a network, so use device pairing or temporary rooms when discovery is ambiguous.\n\nEnroll in base and open the HTTPS instance address on both devices. No enrollment credentials are required. Pair the devices with the six-digit code or a temporary room, select the receiving device, choose a file and accept the request on the receiver. The server is nano-sized; large transfers through the fallback can exhaust its memory. See How to use this service for network and privacy limitations.\n\nCustomers pay the channel's platform compute base cost while the instance runs, including idle time. Labs adds no markup and receives no seller payout. This community recipe is unofficial; inclusion does not imply author endorsement or promised support.",
   "details": {
     "links": {
+      "app_url": "https://pairdrop.unitysvc.app",
       "documentation": "https://github.com/schlagmichdoch/PairDrop#readme",
       "homepage": "https://pairdrop.net",
       "source_code": "https://github.com/schlagmichdoch/PairDrop"

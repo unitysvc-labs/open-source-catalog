@@ -16,6 +16,7 @@
       "Your data is kept in the enrollment's storage, across stops and restarts"
     ],
     "links": {
+      "app_url": "https://bookstack.unitysvc.app",
       "documentation": "https://www.bookstackapp.com/docs/",
       "homepage": "https://www.bookstackapp.com",
       "source_code": "https://codeberg.org/bookstack/bookstack"
