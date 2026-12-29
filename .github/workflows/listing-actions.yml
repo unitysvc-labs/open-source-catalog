@@ -1,0 +1,28 @@
+name: Listing Actions
+
+# Thin caller — logic lives in unitysvc-labs/.github. See docs/maintaining.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do.
+        type: choice
+        options: [publish, hide, transfer-and-remove]
+        required: true
+      services:
+        description: Service names, separated by spaces or commas.
+        required: true
+      seller:
+        description: Target seller name or ID (transfer-and-remove only).
+
+jobs:
+  pull-request:
+    uses: unitysvc-labs/.github/.github/workflows/seller-listing-actions.yml@main
+    with:
+      action: ${{ inputs.action }}
+      services: ${{ inputs.services }}
+      seller: ${{ inputs.seller }}
+    permissions:
+      contents: write
+      pull-requests: write

@@ -37,6 +37,24 @@ Each application's keys and tokens are enrollment parameters with appropriate de
 - A pull request closed without merging leaves its services in review or rejected; nothing removes them yet.
 - Production uploads run on a push to `main` that changes `services/` (not on the pull request's closed event, which reads the PR's head commit and so is skipped by the sidecar commit's `[skip ci]`), and one at a time (a concurrency group). Each run restores the newest saved upload state and saves its own; overlapping runs would each save a state that lacks what the others sent, and the last to finish would win. A run sends everything that differs from the state, so an older queued run that GitHub replaces with a newer one loses nothing.
 
+## Publish, hide and hand over
+
+Run **Listing Actions** (Actions tab, or `gh workflow run listing-actions.yml`) with one or more service names. It opens a pull request; nothing changes until you merge it.
+
+| Action | The pull request | After merge |
+| --- | --- | --- |
+| `publish` | declares `default_visibility: public` | listed in the catalog |
+| `hide` | declares `default_visibility: unlisted` | left out of the catalog; the page still opens by link |
+| `transfer-and-remove` | removes the specs and adds a row to `CLAIMED.md` | **Transfer Claimed Services** moves the service to the seller |
+
+The pull request starts no checks of its own (GitHub does not run workflows for it); the action validates the specs before opening it.
+
+Before merging a transfer, confirm the seller controls the software. The transfer needs a superuser key: create a `service-transfer` environment with required reviewers and store `UNITYSVC_ADMIN_API_KEY` there. Without the key the job fails and prints the `usvc admin services transfer` commands to run by hand.
+
+```bash
+gh workflow run listing-actions.yml -f action=hide -f services="provider/service"
+```
+
 ## Repository history
 
 The catalog retains the history of the former `unitysvc-labs/unitysvc-services-ntfy` repository. A pre-migration snapshot is [archived under bo-unitysvc](https://github.com/bo-unitysvc/unitysvc-services-ntfy). The Weixin compute recipe moved here from the notification catalog with its service ID preserved.

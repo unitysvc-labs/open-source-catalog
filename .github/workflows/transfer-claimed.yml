@@ -1,0 +1,21 @@
+name: Transfer Claimed Services
+
+# Thin caller — logic lives in unitysvc-labs/.github. See docs/maintaining.md.
+
+on:
+  push:
+    branches: [main]
+    paths: [CLAIMED.md]
+
+concurrency:
+  group: transfer-claimed
+  cancel-in-progress: false
+
+jobs:
+  transfer:
+    uses: unitysvc-labs/.github/.github/workflows/seller-transfer-services.yml@main
+    with:
+      before: ${{ github.event.before }}
+    secrets: inherit
+    permissions:
+      contents: read
